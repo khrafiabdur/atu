@@ -180,5 +180,18 @@ const PRODUCTS = [
       { t: 'cta', dur: 8, say: 'পুরো প্যাকেজ নিতে WhatsApp করুন, লিংক কমেন্টে।' },
     ],
   },
+  {
+    id: 'bundle3d', len: 60, theme: 'gold', title: 'চাইনিজ ইবুক কোর্স বান্ডেল', cover: '',
+    scenes: [
+      { t: 'ring', dur: 5, big: 'থামুন!\n<em>এটা মিস করবেন না</em>', imgs: ['img/newbook', 'site/hsk-cover', 'img/interpreter', 'img/characters', 'img/words1000', 'new/spoken', 'new/survival', 'new/cookbook'], say: 'থামুন! চাইনিজ শিখতে চাইলে, এই অফারটা মিস করবেন না।' },
+      { t: 'tally', dur: 11, items: [['img/newbook', 199, 'বাংলায়'], ['site/hsk-cover', 199, 'HSK'], ['img/interpreter', 199, 'দোভাষীর'], ['img/characters', 99, 'অক্ষর'], ['img/words1000', 299, '১০০০'], ['new/spoken', 199, 'স্পোকেন,'], ['new/survival', 199, 'Survival'], ['new/cookbook', 199, 'রান্না,']], say: 'আলাদা কিনলে, বাংলায় চাইনিজ শিখুন ১৯৯, HSK ১৯৯, দোভাষীর চাবিকাঠি ১৯৯, অক্ষর ৯৯, ১০০০ শব্দ ২৯৯, স্পোকেন, Survival Kit আর রান্না, প্রতিটা ১৯৯ টাকা।' },
+      { t: 'flip', dur: 7, items: [['img/course-bangla', '৯৯৯ টাকা · ৪৪ লেসন', 'দুটি'], ['img/course-interpreter', '৯৯৯ টাকা · ৪০ লেসন', 'প্রতিটা']], say: 'সাথে দুটি ভিডিও কোর্স, প্রতিটা ৯৯৯ টাকা।' },
+      { t: 'total', dur: 6, n: '৩,৫৯০', at: '৩৫৯০', sub: '৮টি ইবুক + ২টি ভিডিও কোর্স', say: 'সব মিলিয়ে, ৩৫৯০ টাকা!' },
+      { t: 'reveal', dur: 8, old: '৩,৫৯০', now: '১,৪৯৯', at: '১৪৯৯', save: '২,০৯১ টাকা সাশ্রয়', saveAt: 'বাঁচবে', say: 'কিন্তু বান্ডেলে পাচ্ছেন সবকিছু, মাত্র ১৪৯৯ টাকায়! বাঁচবে ২০৯১ টাকা।' },
+      { t: 'hero', dur: 7, img: 'new/banner-square', w: 860, chips: [['৮টি', 'বাংলা PDF ইবুক'], ['২টি', 'ভিডিও কোর্স']], say: '৮টি বাংলা PDF ইবুক, আর ২টি ভিডিও কোর্স, একসাথে।' },
+      { t: 'flips', dur: 8, items: [['abc', 'শুরু থেকে শেখা', 'শুরু'], ['word', 'HSK 1 ও 2', 'HSK,'], ['mic', 'স্পোকেন', 'স্পোকেন,'], ['helmet', 'দোভাষীর কাজ', 'দোভাষীর'], ['taxi', 'চীনে যাওয়ার গাইড', 'চীনে'], ['pot', 'রান্নার বই', 'রান্নার']], say: 'শুরু থেকে শেখা, HSK, স্পোকেন, দোভাষীর কাজ, চীনে যাওয়ার গাইড, এমনকি রান্নার বই।' },
+      { t: 'cta3d', dur: 8, img: 'new/banner-wide', say: 'প্রতিটা প্রোডাক্ট গড়ে মাত্র ১৫০ টাকা। আজই WhatsApp করুন, লিংক কমেন্টে।' },
+    ],
+  },
 ];
 if (typeof module !== 'undefined') module.exports = { PRODUCTS, WA, THEMES };

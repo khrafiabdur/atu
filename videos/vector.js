@@ -176,3 +176,39 @@ VEC.covers = s => { const n = s.items.length, cols = s.cols || (n > 4 ? 4 : n), 
   <div class="cgrid" style="grid-template-columns:repeat(${cols},${w}px)">${s.items.map(([im, w2, b], i) => `<div class="cv pop" ${dl(w2 ? wt(s, w2) : .3 + i * .3)}><img src="assets/${im}.webp">${b ? `<i class="nb">${b}</i>` : ''}</div>`).join('')}</div></div>`; };
 // the two courses, stacked, each with its label when spoken
 VEC.courses = s => `<div class="content" style="gap:30px">${s.items.map(([im, label, w2]) => `<div class="crs pop" ${dl(wt(s, w2))}><img src="assets/${im}.webp"><b>${label}</b></div>`).join('')}</div>`;
+
+// ---------- 3D scenes (bundle promo) ----------
+const bnD = n => Number(n).toLocaleString('en-US').replace(/\d/g, c => '০১২৩৪৫৬৭৮৯'[c]);
+const sparks = () => `<div class="sparks">${[...Array(28)].map((_, i) => `<i style="left:${(i * 137) % 1060}px;top:${600 + (i * 251) % 1300}px;width:${6 + i % 4 * 3}px;height:${6 + i % 4 * 3}px;animation-delay:-${(i * .37).toFixed(2)}s;animation-duration:${3 + i % 5}s"></i>`).join('')}</div>`;
+// covers on a spinning 3D ring
+VEC.ring = s => `${sparks()}<div class="content" style="justify-content:flex-start;padding-top:40px">
+  <div class="big" style="font-size:104px">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(.6 + i * .3)}>${l}</div>`).join('')}</div>
+  <div class="stage3d"><div class="ring3d">${s.imgs.map((im, i) => `<img src="assets/${im}.webp" style="transform:rotateY(${i * 360 / s.imgs.length}deg) translateZ(470px)">`).join('')}</div><div class="floor"></div></div></div>`;
+// each book flies in from deep space with its price, a running total climbs
+VEC.tally = s => { let sum = 0; const tot = s.items.map(([, p]) => (sum += p));
+  return `${sparks()}<div class="content" style="justify-content:flex-start;padding-top:20px;gap:26px">
+  <div class="big" style="font-size:84px"><div class="slam">আলাদা <em>কিনলে...</em></div></div>
+  <div class="tgrid">${s.items.map(([im, p, w], i) => `<div class="tcv fly" ${dl(wt(s, w))}><img src="assets/${im}.webp"><b>${bnD(p)}</b></div>`).join('')}</div>
+  <div class="tsum">মোট <span class="tnum">${tot.map((t, i) => `<i ${dl(wt(s, s.items[i][2]) + .25)}>${bnD(t)} টাকা</i>`).join('')}</span></div></div>`; };
+// cards flip over in 3D
+VEC.flip = s => `${sparks()}<div class="content" style="gap:40px">${s.big ? `<div class="big" style="font-size:90px"><div class="slam">${s.big}</div></div>` : ''}
+  ${s.items.map(([im, label, w]) => `<div class="fcard" ${dl(wt(s, w))}><img src="assets/${im}.webp"><span class="play">▶</span><b>${label}</b></div>`).join('')}
+  ${s.tag ? `<div class="save pop" ${dl(wt(s, s.tagAt))}>${s.tag}</div>` : ''}</div>`;
+// the sum slams in and shakes
+VEC.total = s => `${sparks()}<div class="content"><div class="sub fade">সব মিলিয়ে</div><div class="bigsum" ${dl(wt(s, s.at) || .4)}>${s.n}<small> টাকা</small></div><div class="sub fade" ${dl(1.4)}>${s.sub}</div></div>`;
+// old price breaks apart, new price zooms out of the screen with confetti
+VEC.reveal = s => { const at = wt(s, s.at) || 1.2;
+  return `${sparks()}<div class="content" style="gap:30px"><div class="lbl fade">বান্ডেলে সবকিছু</div>
+  <div class="shatter"><span class="h1" ${dl(at - .9)}>${s.old} টাকা</span><span class="h2" ${dl(at - .9)}>${s.old} টাকা</span></div>
+  <div class="zoomin" ${dl(at)}><div class="rays"></div>${s.now}<small> টাকা</small></div>
+  <div class="save" style="animation-delay:${wt(s, s.saveAt) || at + 1.2}s">${s.save}</div></div>
+  <div class="confetti">${[...Array(60)].map((_, i) => `<i style="left:${(i * 89) % 1080}px;background:${['#FFC83D', '#E8232A', '#1FAF5A', '#3B82F6', '#fff', '#FF7A00'][i % 6]};animation-delay:${(at + (i % 12) * .05).toFixed(2)}s;--r:${(i * 47) % 720}deg;--x:${((i * 53) % 300) - 150}px"></i>`).join('')}</div>`; };
+// a big image tilting in 3D with a glare sweep
+VEC.hero = s => `${sparks()}<div class="content" style="gap:40px"><div class="tilt"><img src="assets/${s.img}.webp" style="width:${s.w || 940}px"><div class="glare"></div></div>${s.chips ? `<div class="chips">${s.chips.map(([b, l], i) => `<div class="chip pop" style="animation-delay:${wt(s, b) || 1 + i * .4}s"><b>${b}</b><span>${l}</span></div>`).join('')}</div>` : ''}</div>`;
+// quick-fire topic cards flipping down in 3D, each on its word
+VEC.flips = s => `${sparks()}<div class="content"><div class="big" style="font-size:84px"><div class="slam">একটা প্যাকেজে <em>সব</em></div></div><div class="fgrid3">${s.items.map(([ic, l, w]) => `<div class="fl" ${dl(wt(s, w))}>${icon(ic, 120)}<span>${l}</span></div>`).join('')}</div></div>`;
+// final call with the wide banner
+VEC.cta3d = s => `${sparks()}<div class="content" style="gap:44px"><div class="tilt sm"><img src="assets/${s.img}.webp" style="width:960px"><div class="glare"></div></div>
+  <div class="avg pop" ${dl(.6)}>প্রতিটা গড়ে মাত্র <em>১৫০ টাকা</em></div>
+  <div class="wa" style="animation-delay:${wt(s, 'আজই') || 2}s, 3s"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.6.8 5 2.2 7L3.6 29l6.7-1.8c1.7.8 3.6 1.3 5.7 1.3 7.2 0 13-5.6 13-12.6S23.2 3 16 3z"/></svg><div><div class="k">WhatsApp করুন</div><div class="num">${WA}</div></div></div>
+  <div class="big up" style="font-size:84px;animation-delay:${(wt(s, 'লিংক') || 3)}s">লিংক কমেন্টে</div></div>`;

@@ -24,6 +24,16 @@ LINES = {
         '৪৯৯ টাকার ইবুক এখন মাত্র ১৯৯ টাকা!',
         'হোয়াটসঅ্যাপ করুন, লিংক কমেন্টে।',
     ],
+    'bundle3d': [
+        'থামুন! চাইনিজ শিখতে চাইলে, এই অফারটা মিস করবেন না।',
+        'আলাদা কিনলে, বাংলায় চাইনিজ শিখুন ১৯৯, এইচএসকে ১৯৯, দোভাষীর চাবিকাঠি ১৯৯, অক্ষর ৯৯, ১০০০ শব্দ ২৯৯, স্পোকেন, সারভাইভাল কিট আর রান্না, প্রতিটা ১৯৯ টাকা।',
+        'সাথে দুটি ভিডিও কোর্স, প্রতিটা ৯৯৯ টাকা।',
+        'সব মিলিয়ে, ৩৫৯০ টাকা!',
+        'কিন্তু বান্ডেলে পাচ্ছেন সবকিছু, মাত্র ১৪৯৯ টাকায়! বাঁচবে ২০৯১ টাকা।',
+        '৮টি বাংলা পিডিএফ ইবুক, আর ২টি ভিডিও কোর্স, একসাথে।',
+        'শুরু থেকে শেখা, এইচএসকে, স্পোকেন, দোভাষীর কাজ, চীনে যাওয়ার গাইড, এমনকি রান্নার বই।',
+        'প্রতিটা প্রোডাক্ট গড়ে মাত্র ১৫০ টাকা। আজই হোয়াটসঅ্যাপ করুন, লিংক কমেন্টে।',
+    ],
     'bundle': [
         'চাইনিজ শেখার জন্য আলাদা আলাদা বই আর কোর্স কিনবেন কেন?',
         'পাচ্ছেন আমাদের ৫টি জনপ্রিয় ইবুক: এইচএসকে, ১০০০ শব্দ, চীনা অক্ষর, দোভাষীর চাবিকাঠি, বাংলায় চাইনিজ শিখুন।',
@@ -36,6 +46,7 @@ LINES = {
     ],
 }
 VOICE, RATE, GAP = 'bn-BD-PradeepNeural', '+8%', 1.2
+FAST = {'bundle3d': ('+16%', 0.8)}  # promo: quicker read and shorter pauses to fit 60s
 here = os.path.dirname(os.path.abspath(__file__))
 env = {**os.environ, 'SSL_CERT_FILE': '/root/.ccr/ca-bundle.crt'}
 
@@ -44,7 +55,8 @@ for vid in sys.argv[1:]:
         parts = []
         for i, line in enumerate(LINES[vid]):
             f = os.path.join(tmp, f'{i}.mp3')
-            cmd = ['edge-tts', '--voice', VOICE, f'--rate={RATE}', '--text', line, '--write-media', f]
+            rate, GAP = FAST.get(vid, (RATE, 1.2))
+            cmd = ['edge-tts', '--voice', VOICE, f'--rate={rate}', '--text', line, '--write-media', f]
             if os.environ.get('HTTPS_PROXY'): cmd += ['--proxy', os.environ['HTTPS_PROXY']]
             subprocess.run(cmd, check=True, env=env, capture_output=True)
             assert os.path.getsize(f) > 1000, f'empty audio for {vid} line {i + 1}'
