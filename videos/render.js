@@ -28,7 +28,7 @@ const audio = fs.readdirSync(path.join(dir, 'audio')).find(f => f.startsWith(id 
   if (flag === '--still') { // contact sheet of every scene's midpoint, for a quick look
     const starts = P.scenes.reduce((a, s, i) => a.concat(i ? a[i - 1] + P.scenes[i - 1].dur : 0), []);
     for (const [i, s] of P.scenes.entries()) {
-      await page.evaluate(t => render(t), starts[i] + Math.min(s.dur - .2, 2.2));
+      await page.evaluate(t => render(t), starts[i] + s.dur - .3);
       await page.screenshot({ path: path.join(dir, 'out', `${id}-${i}.jpg`), type: 'jpeg', quality: 80 });
     }
     return browser.close();

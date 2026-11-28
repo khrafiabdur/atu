@@ -18,7 +18,8 @@ function person(o) {
       <ellipse cx="0" cy="-10" rx="58" ry="64" fill="${skin}"/>
       ${hat ? `<path d="M-66 -20 Q-66 -92 0 -92 Q66 -92 66 -20 Z" fill="${hat === 'white' ? '#F4F4F4' : '#FFC400'}"/><rect x="-78" y="-26" width="156" height="16" rx="8" fill="${hat === 'white' ? '#DADADA' : '#E0A800'}"/>` : `<path d="M-58 -20 Q-60 -80 0 -78 Q60 -80 58 -20 Q40 -50 0 -48 Q-40 -50 -58 -20Z" fill="#1E1A17"/>`}
       <g class="eyes"><circle cx="-20" cy="2" r="8" fill="#1E1A17"/><circle cx="20" cy="2" r="8" fill="#1E1A17"/></g>
-      <path d="M-16 30 Q0 40 16 30" stroke="#1E1A17" stroke-width="6" fill="none" stroke-linecap="round"/>
+      ${o.mood === 'shock' ? '<ellipse cx="0" cy="34" rx="10" ry="13" fill="#1E1A17"/>' : o.mood === 'happy' ? '<path d="M-22 26 Q0 50 22 26Z" fill="#1E1A17"/>' : '<path d="M-16 30 Q0 40 16 30" stroke="#1E1A17" stroke-width="6" fill="none" stroke-linecap="round"/>'}
+      ${o.sweat ? '<path d="M54 -40 Q66 -18 54 -10 Q42 -18 54 -40Z" fill="#5AB4F0" class="sweat"/>' : ''}
     </g>
   </g></g>`;
 }
@@ -33,6 +34,37 @@ const ICON = {
   plan: '<rect x="6" y="10" width="52" height="44" rx="4" fill="#1E5AA8"/><path d="M14 20 H50 M14 30 H36 M14 40 H44 M40 22 V50" stroke="#CFE3FF" stroke-width="3"/>',
   factory: '<path d="M6 56 V30 L20 38 V30 L34 38 V30 L48 38 V14 H56 V56Z" fill="#9AA5B1"/><rect x="14" y="44" width="8" height="8" fill="#FFC400"/><rect x="30" y="44" width="8" height="8" fill="#FFC400"/><rect x="46" y="44" width="6" height="8" fill="#FFC400"/>',
 };
+Object.assign(ICON, {
+  bowl: '<path d="M6 30 H58 Q56 52 32 54 Q8 52 6 30Z" fill="#E8232A"/><path d="M20 26 L44 6 M26 28 L52 12" stroke="#8D5A3B" stroke-width="3"/><ellipse cx="32" cy="30" rx="26" ry="5" fill="#FFE0A0"/>',
+  pin: '<path d="M32 58 Q12 34 12 24 A20 20 0 0 1 52 24 Q52 34 32 58Z" fill="#E8232A"/><circle cx="32" cy="24" r="8" fill="#fff"/>',
+  shop: '<rect x="8" y="26" width="48" height="30" fill="#F4E3C3"/><path d="M4 26 L10 10 H54 L60 26Z" fill="#E8232A"/><path d="M4 26 Q11 34 18 26 Q25 34 32 26 Q39 34 46 26 Q53 34 60 26" fill="#fff"/><rect x="26" y="38" width="12" height="18" fill="#8D5A3B"/>',
+  lantern: '<rect x="29" y="2" width="6" height="8" fill="#FFC400"/><ellipse cx="32" cy="30" rx="22" ry="20" fill="#E8232A"/><path d="M22 12 Q16 30 22 48 M42 12 Q48 30 42 48 M32 10 V50" stroke="#B71C1C" stroke-width="2" fill="none"/><path d="M28 50 h8 v10 h-8z" fill="#FFC400"/>',
+  scroll: '<rect x="12" y="10" width="40" height="44" fill="#F4E3C3"/><rect x="8" y="6" width="48" height="8" rx="4" fill="#8D5A3B"/><rect x="8" y="50" width="48" height="8" rx="4" fill="#8D5A3B"/><path d="M24 20 V44 M32 20 V40 M40 20 V44" stroke="#1E1A17" stroke-width="3"/>',
+  swap: '<path d="M10 22 H50 L40 12 M54 42 H14 L24 52" stroke="#1FAF5A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  chat: '<path d="M6 10 H58 V42 H24 L12 54 V42 H6Z" fill="#3B82F6"/><circle cx="20" cy="26" r="4" fill="#fff"/><circle cx="32" cy="26" r="4" fill="#fff"/><circle cx="44" cy="26" r="4" fill="#fff"/>',
+  quiz: '<rect x="10" y="6" width="44" height="52" rx="5" fill="#fff" stroke="#6366F1" stroke-width="4"/><path d="M18 22 l5 5 9-10 M18 40 l5 5 9-10" stroke="#1FAF5A" stroke-width="4" fill="none"/><path d="M38 24 H48 M38 42 H48" stroke="#999" stroke-width="4"/>',
+  gift: '<rect x="8" y="26" width="48" height="30" fill="#E8232A"/><rect x="4" y="18" width="56" height="10" fill="#C8102E"/><rect x="28" y="18" width="8" height="38" fill="#FFC400"/><path d="M32 18 Q20 2 14 12 Q14 18 32 18 Q44 2 50 12 Q50 18 32 18" fill="#FFC400"/>',
+  cap: '<path d="M2 24 L32 12 L62 24 L32 36Z" fill="#1E1A17"/><path d="M16 30 V44 Q32 54 48 44 V30 L32 36Z" fill="#333"/><path d="M58 26 V44" stroke="#FFC400" stroke-width="3"/>',
+  deal: '<rect x="8" y="16" width="48" height="36" rx="4" fill="#C68B59"/><path d="M8 26 H56 M32 16 V52" stroke="#8D5A3B" stroke-width="3"/><text x="32" y="44" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">¥</text>',
+  cv: '<rect x="10" y="4" width="44" height="56" rx="4" fill="#fff" stroke="#3B6FB6" stroke-width="4"/><circle cx="32" cy="20" r="7" fill="#3B6FB6"/><path d="M20 36 H44 M20 44 H44 M20 52 H36" stroke="#9AA5B1" stroke-width="3"/>',
+  bridge: '<path d="M2 40 H62" stroke="#555" stroke-width="5"/><path d="M14 40 V12 M50 40 V12" stroke="#E8232A" stroke-width="5"/><path d="M2 32 Q14 12 32 32 Q50 12 62 32" stroke="#E8232A" stroke-width="3" fill="none"/><path d="M6 40 V52 M58 40 V52" stroke="#555" stroke-width="5"/>',
+  office: '<rect x="12" y="6" width="40" height="52" fill="#3B6FB6"/><path d="M20 14 h6 v6 h-6z M38 14 h6 v6 h-6z M20 28 h6 v6 h-6z M38 28 h6 v6 h-6z" fill="#CFE3FF"/><rect x="28" y="44" width="8" height="14" fill="#1E1A17"/>',
+  battery: '<rect x="8" y="16" width="44" height="32" rx="5" fill="#1E1A17"/><rect x="52" y="26" width="6" height="12" fill="#1E1A17"/><rect x="13" y="21" width="12" height="22" fill="#1FAF5A"/><rect x="28" y="21" width="12" height="22" fill="#1FAF5A"/>',
+  point: '<path d="M8 32 H46 M34 18 L50 32 L34 46" stroke="#E8232A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  bolt: '<path d="M36 4 L12 36 H30 L24 60 L52 26 H34Z" fill="#FFC400" stroke="#E0A800" stroke-width="2"/>',
+  mic: '<rect x="22" y="6" width="20" height="34" rx="10" fill="#E8232A"/><path d="M14 30 Q14 48 32 48 Q50 48 50 30 M32 48 V58 M22 58 H42" stroke="#1E1A17" stroke-width="4" fill="none"/>',
+  play: '<rect x="4" y="12" width="56" height="40" rx="10" fill="#E8232A"/><path d="M26 22 L42 32 L26 42Z" fill="#fff"/>',
+  abc: '<rect x="4" y="10" width="56" height="44" rx="8" fill="#3B82F6"/><text x="32" y="42" font-size="24" text-anchor="middle" fill="#fff" font-weight="700" font-family="sans-serif">pīn</text>',
+  speak: '<path d="M8 24 H20 L34 12 V52 L20 40 H8Z" fill="#1E1A17"/><path d="M42 22 Q50 32 42 42 M48 14 Q62 32 48 50" stroke="#E8232A" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  pencil: '<path d="M10 54 L14 40 L44 10 L54 20 L24 50Z" fill="#FFC400"/><path d="M10 54 L14 40 L24 50Z" fill="#F4E3C3"/><path d="M44 10 L54 20 L58 16 L48 6Z" fill="#E8232A"/>',
+  phone: '<rect x="18" y="4" width="28" height="56" rx="6" fill="#1E1A17"/><rect x="21" y="10" width="22" height="42" fill="#7EC8F2"/>',
+  laptop: '<rect x="12" y="12" width="40" height="28" rx="3" fill="#1E1A17"/><rect x="15" y="15" width="34" height="22" fill="#7EC8F2"/><path d="M4 44 H60 L56 50 H8Z" fill="#9AA5B1"/>',
+  maze: '<rect x="6" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#1E1A17" stroke-width="3"/><path d="M14 14 H40 V26 H22 V40 H48 V50 M48 14 V30" stroke="#E8232A" stroke-width="4" fill="none"/>',
+  eng: '<rect x="4" y="12" width="56" height="40" rx="8" fill="#1E5AA8"/><text x="32" y="40" font-size="20" text-anchor="middle" fill="#fff" font-weight="700" font-family="sans-serif">ENG</text>',
+  word: '<rect x="8" y="10" width="48" height="44" rx="6" fill="#fff" stroke="#E8232A" stroke-width="4"/><text x="32" y="42" font-size="26" text-anchor="middle" fill="#1E1A17" font-weight="700" font-family="Noto Sans SC">字</text>',
+  grammar: '<rect x="6" y="14" width="18" height="36" rx="4" fill="#3B82F6"/><rect x="28" y="14" width="12" height="36" rx="4" fill="#E8232A"/><rect x="44" y="14" width="14" height="36" rx="4" fill="#1FAF5A"/>',
+  sentence: '<path d="M6 10 H58 V42 H24 L12 54 V42 H6Z" fill="#1FAF5A"/><path d="M14 22 H50 M14 32 H40" stroke="#fff" stroke-width="4"/>',
+});
 const icon = (n, w = 120) => `<svg viewBox="0 0 64 64" width="${w}" height="${w}">${ICON[n]}</svg>`;
 
 const VEC = {
@@ -61,7 +93,7 @@ const VEC = {
     const at = wt(s, 'মানে') || 1.5;
     return `<div class="content"><div class="tcard pop">
       <div class="tlang">চাইনিজ</div>
-      <div class="zh tzh">${[...s.zh].map((c, i) => `<i ${dl(.3 + i * .06)}>${c}</i>`).join('')}</div>
+      <div class="zh tzh" style="font-size:${s.zh.length <= 3 ? 170 : 92}px">${[...s.zh].map((c, i) => `<i ${dl(.3 + i * .06)}>${c}</i>`).join('')}</div>
       <div class="py up" ${dl(.9)}>${s.py}</div>
       <div class="tarrow" ${dl(at - .3)}>↓</div>
       <div class="tlang" style="background:#1FAF5A">বাংলা</div>
@@ -77,8 +109,51 @@ const VEC = {
     </div></div>`;
   },
   // big counters, then topic tiles synced to the words
-  counts: s => `<div class="content"><div class="cnts">${s.nums.map(([n, l, ic], i) => `<div class="cnt pop" ${dl(i * .5)}>${icon(ic, 120)}<b data-n="${n}" data-at="${i * .5}">${n}</b><span>${l}</span></div>`).join('')}</div>
+  counts: s => `<div class="content"><div class="cnts">${s.nums.map(([n, l, ic, w], i) => { const at = w ? wt(s, w) : i * .5; return `<div class="cnt pop" ${dl(at)}>${icon(ic, 120)}<b data-n="${n}" data-at="${at}">${n}</b><span>${l}</span></div>`; }).join('')}</div>
     <div class="topics">${s.topics.map(([ic, l, w]) => `<div class="topic pop" ${dl(wt(s, w))}>${icon(ic, 130)}<span>${l}</span></div>`).join('')}</div></div>`,
   // the real cover, never shown larger than its own pixels
   book: s => `<div class="content"><div class="bookw"><img src="assets/${P.cover}.webp" style="width:${s.w || 560}px"></div><div class="ptitle up" ${dl(.8)}>${P.title}</div></div>`,
 };
+
+// scenery for dialog scenes; every one is drawn, nothing upscaled
+const ground = c => `<rect y="1400" width="1080" height="520" fill="${c}"/>`;
+const BG = {
+  site: () => `<rect width="1080" height="1920" fill="#BFE4F7"/><circle cx="900" cy="360" r="80" fill="#FFD54A"/><g stroke="#8A95A3" stroke-width="10" fill="none"><rect x="600" y="620" width="400" height="780"/><path d="M600 820 H1000 M600 1020 H1000 M600 1220 H1000 M733 620 V1400 M866 620 V1400"/></g><path d="M140 1400 V500 H700 M140 500 L240 580 M620 500 V640" stroke="#FFB300" stroke-width="14" fill="none"/>${ground('#C9A26B')}`,
+  shop: () => `<rect width="1080" height="1920" fill="#F7E6C8"/>${[560, 760, 960].map(y => `<rect x="40" y="${y}" width="1000" height="16" fill="#8D5A3B"/>${[0, 1, 2, 3, 4, 5, 6].map(k => `<rect x="${70 + k * 140}" y="${y - 110}" width="100" height="110" rx="10" fill="${['#E8232A', '#FFC400', '#3B82F6', '#1FAF5A', '#F97316', '#A855F7', '#E8232A'][(k + y / 200) % 7 | 0]}"/>`).join('')}`).join('')}${[180, 900].map(x => `<g transform="translate(${x},250)"><rect x="-4" y="-60" width="8" height="40" fill="#FFC400"/><ellipse cx="0" cy="20" rx="70" ry="60" fill="#E8232A"/><rect x="-14" y="76" width="28" height="40" fill="#FFC400"/></g>`).join('')}<rect x="380" y="150" width="320" height="120" rx="16" fill="#C8102E"/><text x="540" y="240" font-size="90" text-anchor="middle" fill="#FFD23F" font-family="Noto Sans SC" font-weight="700">商店</text><rect x="0" y="1300" width="1080" height="120" fill="#A0522D"/>${ground('#D9C2A0')}`,
+  street: () => `<rect width="1080" height="1920" fill="#CDEBFA"/>${[[0, 700, 220, '#9FB4C7'], [220, 520, 200, '#7F97AD'], [420, 640, 240, '#A9BCCD'], [660, 460, 200, '#8EA6BC'], [860, 600, 220, '#9FB4C7']].map(([x, y, w, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${1400 - y}" fill="${c}"/>${[...Array(8)].map((_, k) => `<rect x="${x + 30 + (k % 3) * 60}" y="${y + 40 + (k / 3 | 0) * 90}" width="34" height="50" fill="#E6F2FB"/>`).join('')}`).join('')}<rect x="300" y="560" width="480" height="110" rx="14" fill="#C8102E"/><text x="540" y="645" font-size="80" text-anchor="middle" fill="#fff" font-family="Noto Sans SC" font-weight="700">欢迎来到中国</text>${ground('#B8BEC6')}`,
+  office: () => `<rect width="1080" height="1920" fill="#EAF1F7"/><rect x="560" y="420" width="420" height="520" rx="10" fill="#9CCBEA" stroke="#fff" stroke-width="16"/><path d="M560 680 H980 M770 420 V940" stroke="#fff" stroke-width="12"/><circle cx="980" cy="1300" r="70" fill="#1FAF5A"/><rect x="960" y="1330" width="40" height="80" fill="#8D5A3B"/>${ground('#C7D2DC')}`,
+  desk: () => `<rect width="1080" height="1920" fill="#2E2A4F"/><rect x="620" y="380" width="360" height="300" rx="12" fill="#3E3A6B"/><circle cx="800" cy="530" r="90" fill="#FFF3B0" opacity=".9"/><rect x="0" y="1260" width="1080" height="40" fill="#8D5A3B"/><rect x="0" y="1300" width="1080" height="620" fill="#5A4636"/><rect x="560" y="1060" width="300" height="200" rx="12" fill="#1E1A17"/><rect x="575" y="1075" width="270" height="170" fill="#7EC8F2"/><path d="M520 1260 H900 L880 1280 H540Z" fill="#9AA5B1"/>`,
+  exam: () => `<rect width="1080" height="1920" fill="#F1EDE4"/><rect x="290" y="520" width="500" height="130" rx="14" fill="#C8102E"/><text x="540" y="615" font-size="86" text-anchor="middle" fill="#fff" font-family="Noto Sans SC" font-weight="700">HSK 考试</text><circle cx="940" cy="760" r="70" fill="#fff" stroke="#1E1A17" stroke-width="10"/><path d="M940 760 V715 M940 760 L970 778" stroke="#1E1A17" stroke-width="8" class="clockh" style="transform-origin:940px 760px"/>${[[120, 860], [420, 860], [720, 860]].map(([x, y]) => `<rect x="${x}" y="${y}" width="240" height="20" fill="#8D5A3B"/><rect x="${x + 20}" y="${y + 20}" width="12" height="120" fill="#8D5A3B"/><rect x="${x + 208}" y="${y + 20}" width="12" height="120" fill="#8D5A3B"/>`).join('')}${ground('#D8CFBF')}`,
+  gallery: () => `<rect width="1080" height="1920" fill="#EFE6D6"/><rect x="140" y="520" width="560" height="500" fill="#C9A227"/><rect x="175" y="555" width="490" height="430" fill="#FFF9EE"/><text x="420" y="880" font-size="320" text-anchor="middle" fill="#1E1A17" font-family="Noto Sans SC" font-weight="700">龍</text><rect x="0" y="1380" width="1080" height="30" fill="#8D5A3B"/>${ground('#CBB89A')}`,
+};
+const CN = { skin: '#F1C9A0', shirt: '#2D6CB5' }, BD = { skin: '#A86B45', shirt: '#1FAF5A' };
+// dialog: two people (L, R), speech bubbles in order, optional title and reaction marks
+VEC.dialog = s => {
+  const L = { ...(s.L === 'bd' ? BD : CN), ...(s.Lx || {}) }, R = { ...(s.R === 'cn' ? CN : BD), ...(s.Rx || {}) };
+  const bubbles = (s.lines || []).map(l => {
+    const at = l.w ? wt(s, l.w) : (l.at ?? .5);
+    const side = l.side === 'L' ? 'left:40px' : 'left:auto;right:40px';
+    return `<div class="vbub ${l.side === 'R' ? 'r' : ''}" style="${side};top:${l.top || 720}px;animation-delay:${at}s">${l.zh ? `<span class="zh">${[...l.zh].map((c, i) => `<i ${dl(at + .1 + i * .05)}>${c}</i>`).join('')}</span>` : `<span>${l.text}</span>`}${l.bn ? `<div class="vtr" ${dl(l.bw ? wt(s, l.bw) : at + .8)}>${l.bn}</div>` : ''}</div>`;
+  }).join('');
+  const marks = (s.marks || []).map(([x, y, ch, w], i) => `<text x="${x}" y="${y}" class="qm" ${dl(w ? wt(s, w) : .6 + i * .15)}>${ch}</text>`).join('');
+  const ty = s.titleAt ? wt(s, s.titleAt) : .2;
+  return `<svg class="vscene" viewBox="0 0 1080 1920">${BG[s.bg]()}
+    ${person({ x: s.solo ? (s.soloX || 540) : 290, y: 1030, s: 1.3, ...L, cls: 'pop' })}
+    ${s.solo ? '' : person({ x: 790, y: 1030, s: 1.3, ...R, flip: true, cls: 'pop', st: 'animation-delay:.15s' })}
+    ${s.extra || ''}${marks}</svg>${bubbles}
+    ${s.big ? `<div class="vtitle"><div class="big">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(ty + i * .25)}>${l}</div>`).join('')}</div></div>` : ''}`;
+};
+// a row/grid of icon tiles; each pops when its word is spoken. items: [icon, label, word, zh?, badge?]
+VEC.icons = s => `<div class="content">${s.big ? `<div class="big">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(i * .25)}>${l}</div>`).join('')}</div>` : ''}
+  <div class="itiles n${s.items.length}">${s.items.map(([ic, l, w, zh, badge], i) => `<div class="itile pop" ${dl(w ? wt(s, w) : .3 + i * .4)}>${icon(ic, s.items.length > 3 ? 150 : 170)}${zh ? `<div class="zh izh">${zh}</div>` : ''}<span>${l}</span>${badge ? `<i class="badge ${badge === '✓' ? 'ok' : 'no'}" ${dl((w ? wt(s, w) : .3 + i * .4) + .35)}>${badge}</i>` : ''}</div>`).join('')}</div></div>`;
+// 8-week plan filling up, then the devices
+VEC.calendar = s => { const end = wt(s, 'ফোন') || s.dur - 1.5; return `<div class="content"><div class="big" style="font-size:96px"><div class="slam">৮ সপ্তাহের <em>স্টাডি প্ল্যান</em></div></div>
+  <div class="weeks">${[...Array(8)].map((_, i) => `<div class="wk pop" ${dl(.3 + i * .12)}><span>সপ্তাহ ${'১২৩৪৫৬৭৮'[i]}</span><i ${dl(.6 + i * (end - .8) / 8)}>✓</i></div>`).join('')}</div>
+  <div class="devs"><span class="pop" ${dl(end)}>${icon('phone', 170)}</span><span class="pop" ${dl(wt(s, 'ল্যাপটপে') || end + .4)}>${icon('laptop', 200)}</span></div></div>`; };
+// a downpour of characters piling up behind the headline
+VEC.rain = s => { const ch = [...'学习中文汉字朋友老师你好谢谢再见工作吃饭喝水开门关会车人大口日月山水木火土天地风雨雪花书本笔'];
+  return `<div class="content" style="z-index:3;justify-content:flex-start;padding-top:40px">${`<div class="big" style="text-shadow:0 0 30px #000,0 6px 0 #000">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(1 + i * .3)}>${l}</div>`).join('')}</div>`}</div>
+  <div class="rain">${ch.map((c, i) => `<b class="zh" style="left:${(i * 97) % 960 + 20}px;--y:${1350 - (i % 6) * 120 - (i * 13) % 50}px;animation-delay:${(i * .07).toFixed(2)}s">${c}</b>`).join('')}</div>`; };
+// the basic strokes, numbered
+VEC.strokeset = s => `<div class="content">${s.big ? `<div class="big" style="font-size:96px">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(i * .25)}>${l}</div>`).join('')}</div>` : ''}
+  <div class="sset">${[['一', 'আড়াআড়ি'], ['丨', 'লম্বা'], ['丿', 'বাম'], ['㇏', 'ডান'], ['丶', 'ফোঁটা']].map(([c, l], i) => `<div class="ss pop" ${dl(.8 + i * .45)}><i>${'১২৩৪৫'[i]}</i><div class="zh">${c}</div><span>${l}</span></div>`).join('')}</div></div>`;

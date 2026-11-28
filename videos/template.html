@@ -232,6 +232,28 @@ svg .pop, .headg { transform-box:fill-box; transform-origin:50% 100%; }
 .topics { display:flex; gap:22px; width:100%; }
 .topic { flex:1; background:#fff; color:#111; border-bottom:10px solid var(--a); border-radius:30px; padding:24px 6px; display:flex; flex-direction:column; align-items:center; font-size:44px; font-weight:700; box-shadow:0 14px 34px #0005; }
 .bookw img { display:block; border-radius:12px; box-shadow:30px 40px 80px #000a; animation:cover 1s cubic-bezier(.2,1.1,.3,1) both; }
+
+.vbub.r::after { left:auto; right:150px; border-left-color:transparent; border-right:26px solid #fff; }
+.vtr { font-size:50px; color:#C8102E; font-weight:700; margin-top:6px; animation:up .4s both; font-family:'Hind Siliguri'; }
+.sweat { animation:float .6s ease-in-out infinite alternate; }
+.itiles { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; width:100%; }
+.itiles.n2 { grid-template-columns:repeat(2,1fr); } .itiles.n4 { grid-template-columns:repeat(2,1fr); }
+.itile { background:#fff; color:#1E1A17; border-radius:36px; padding:30px 12px; display:flex; flex-direction:column; align-items:center; gap:8px; font-size:46px; font-weight:700; box-shadow:0 20px 50px #0005; position:relative; border-bottom:12px solid var(--a); }
+.izh { font-size:84px; line-height:1.1; }
+.badge { position:absolute; top:-26px; right:-14px; width:96px; height:96px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:64px; color:#fff; animation:stamp .4s cubic-bezier(.2,1.5,.4,1) both; }
+.badge.ok { background:#1FAF5A; } .badge.no { background:#E8232A; }
+.weeks { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; width:100%; }
+.wk { background:#fff; color:#1E1A17; border-radius:26px; height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:40px; font-weight:700; position:relative; box-shadow:0 14px 30px #0004; }
+.wk i { font-style:normal; font-size:90px; color:#1FAF5A; line-height:1; animation:pop .4s cubic-bezier(.2,1.4,.4,1) both; }
+.devs { display:flex; gap:60px; align-items:flex-end; }
+.rain { position:absolute; inset:0; z-index:2; }
+.rain b { position:absolute; top:0; width:110px; height:110px; display:grid; place-items:center; background:#fff; color:#1E1A17; border-radius:18px; font-size:72px; box-shadow:0 8px 20px #0006; animation:fall .9s cubic-bezier(.5,0,.8,1.2) both; }
+@keyframes fall { from { transform:translateY(-200px) rotate(-30deg); } to { transform:translateY(var(--y)) rotate(8deg); } }
+.sset { display:flex; gap:16px; width:100%; }
+.ss { flex:1; background:#fff; color:#1E1A17; border-radius:26px; padding:20px 0 16px; position:relative; box-shadow:0 14px 30px #0004; }
+.ss .zh { font-size:120px; line-height:1.1; } .ss span { font-size:38px; font-weight:700; color:#C8102E; }
+.ss i { position:absolute; top:-22px; left:-10px; width:64px; height:64px; border-radius:50%; background:var(--a); color:#111; font-style:normal; font-size:40px; font-weight:700; display:grid; place-items:center; }
+.clockh { animation:spin 4s linear infinite; }
 </style>
 </head>
 <body>
@@ -271,6 +293,7 @@ const FULL = {
     + (s.list ? `<div class="plist">${rows(s.list, .4, (s.dur - 1.5) / s.list.length)}</div>` : ''),
 };
 FULL.siteHook = s => VEC.siteHook(s);
+FULL.dialog = s => VEC.dialog(s);
 FULL.zoom = s => `<div class="dark">${FULL.photo(s)}</div>`;
 const B = {
   chaos: s => {
