@@ -21,7 +21,8 @@ const audio = fs.readdirSync(path.join(dir, 'audio')).find(f => f.startsWith(id 
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.addInitScript(h => { window.HANZI = h; }, hanzi);
   await page.goto('file://' + path.join(dir, 'template.html') + '?id=' + id);
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.ready);
+  page.on('console', m => m.type() === 'error' && console.error(m.text()));
   const len = await page.evaluate(() => window.LEN);
 
   if (flag === '--still') { // contact sheet of every scene's midpoint, for a quick look
