@@ -212,3 +212,42 @@ VEC.cta3d = s => `${sparks()}<div class="content" style="gap:44px"><div class="t
   <div class="avg pop" ${dl(.6)}>প্রতিটা গড়ে মাত্র <em>১৫০ টাকা</em></div>
   <div class="wa" style="animation-delay:${wt(s, 'আজই') || 2}s, 3s"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.6.8 5 2.2 7L3.6 29l6.7-1.8c1.7.8 3.6 1.3 5.7 1.3 7.2 0 13-5.6 13-12.6S23.2 3 16 3z"/></svg><div><div class="k">WhatsApp করুন</div><div class="num">${WA}</div></div></div>
   <div class="big up" style="font-size:84px;animation-delay:${(wt(s, 'লিংক') || 3)}s">লিংক কমেন্টে</div></div>`;
+
+// ---------- story scenes for the bundle promo ----------
+// books fly into a shopping cart as they are named; the cart overflows
+VEC.cart = s => { let t = .3; const at = s.items.map(([, w]) => (t = w ? wt(s, w) : t + .35));
+  const slots = [[430, 1010], [530, 1000], [630, 1015], [470, 950], [580, 945], [680, 960], [520, 890], [620, 885], [450, 840], [700, 850]];
+  return `${sparks()}<div class="cartwrap">${s.items.map(([im], i) => { const [x, y] = slots[i % slots.length]; return `<img class="cflyer" src="assets/${im}.webp" style="--sx:${(i * 211) % 900}px;--sy:-500px;--ex:${x - 75}px;--ey:${y - 110}px;--r:${(i % 2 ? 1 : -1) * (6 + i * 3)}deg;animation-delay:${at[i]}s">`; }).join('')}
+  <svg class="cartsvg" viewBox="0 0 1080 1500"><path d="M300 820 L360 820 L410 1120 L800 1120 L840 900" stroke="#ddd" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M380 900 L860 900 L810 1120 L410 1120Z" fill="#ffffff22" stroke="#eee" stroke-width="10"/>${[0, 1, 2, 3, 4].map(k => `<path d="M${440 + k * 90} 900 L${450 + k * 80} 1120" stroke="#ffffff55" stroke-width="5"/>`).join('')}<circle cx="450" cy="1180" r="36" fill="#333" stroke="#ddd" stroke-width="10"/><circle cx="760" cy="1180" r="36" fill="#333" stroke="#ddd" stroke-width="10"/></svg>
+  <div class="cbadge">${at.map((a, i) => `<i ${dl(a + .5)}>${bnD(i + 1)}টি</i>`).join('')}</div></div>
+  <div class="vtitle" style="top:210px"><div class="big" style="color:#fff;text-shadow:0 6px 30px #000"><div class="slam" ${dl(wt(s, s.full) || s.dur - 2)}>কার্ট <em>ভরে গেল!</em></div></div></div>`; };
+// a long receipt rolls down; the total lands in red
+VEC.receipt = s => `${sparks()}<div class="content" style="justify-content:flex-start;padding-top:10px"><div class="rcpt"><div class="rhead">ক্যাশ মেমো</div>${s.items.map(([n, p]) => `<div class="rrow"><span>${n}</span><b>${bnD(p)}</b></div>`).join('')}<div class="rtot" ${dl(wt(s, s.at) || 2)}><span>মোট</span><b>${bnD(s.items.reduce((a, [, p]) => a + p, 0))} টাকা</b></div></div></div>
+  <svg class="vscene" viewBox="0 0 1080 1920" style="animation:none;z-index:3;pointer-events:none">${person({ x: 900, y: 1150, s: .85, ...BD, mood: 'shock', sweat: true, cls: 'pop', st: `animation-delay:${wt(s, s.at) || 2}s` })}<text x="960" y="1040" class="qm" ${dl((wt(s, s.at) || 2) + .2)}>!!</text></svg>`;
+// a 3D gift box drops, the lid flies off and every product spirals out
+VEC.gift = s => { const open = wt(s, s.at) || 1.6, n = s.imgs.length;
+  const face = (cls, tf) => `<div class="gface ${cls}" style="transform:${tf}"></div>`;
+  return `${sparks()}<div class="giftstage"><div class="gbox" style="animation-delay:.1s">
+    ${face('', 'translateZ(190px)')}${face('', 'rotateY(180deg) translateZ(190px)')}${face('', 'rotateY(90deg) translateZ(190px)')}${face('', 'rotateY(-90deg) translateZ(190px)')}${face('', 'rotateX(-90deg) translateZ(190px)')}
+    <div class="glid" style="animation-delay:${open}s">${face('lid', 'rotateX(90deg) translateZ(30px)')}</div></div>
+    <div class="burst" style="animation-delay:${open}s"><div class="rays"></div></div>
+    ${s.imgs.map((im, i) => { const a = (i / n) * Math.PI * 2; return `<img class="gout" src="assets/${im}.webp" style="--x:${Math.round(Math.cos(a) * 360)}px;--y:${Math.round(Math.sin(a) * 300 - 420)}px;animation-delay:${(open + .15 + i * .09).toFixed(2)}s">`; }).join('')}</div>
+    <div class="vtitle" style="top:210px"><div class="big" style="color:#fff;text-shadow:0 6px 30px #000"><div class="slam">দাঁড়ান!</div></div></div>`; };
+// the receipt tears in half; a price tag swings down on a string
+VEC.tag = s => { const t = wt(s, s.at) || 1.2;
+  return `${sparks()}<div class="content" style="gap:34px"><div class="tear"><span class="h1">${s.old} টাকা</span><span class="h2">${s.old} টাকা</span></div>
+  <div class="ptag" style="animation-delay:${t}s, ${t + .6}s"><i class="hole"></i><small>বান্ডেলে মাত্র</small><b>${s.now}</b><span>টাকা</span></div>
+  <div class="chips"><div class="chip pop" ${dl(.4)}><b>৮টি</b><span>ইবুক</span></div><div class="chip pop" ${dl(.8)}><b>২টি</b><span>ভিডিও কোর্স</span></div></div>
+  <div class="save" style="animation-delay:${wt(s, s.saveAt) || t + 1.5}s">${s.save}</div></div>
+  <div class="confetti">${[...Array(50)].map((_, i) => `<i style="left:${(i * 89) % 1080}px;background:${['#FFC83D', '#E8232A', '#1FAF5A', '#3B82F6', '#fff'][i % 5]};animation-delay:${(t + .3 + (i % 10) * .05).toFixed(2)}s;--r:${(i * 47) % 720}deg;--x:${((i * 53) % 300) - 150}px"></i>`).join('')}</div>`; };
+// a winding road: the learner walks it while each milestone (and its book) pops up
+const ROAD = [[170, 1060], [620, 930], [240, 750], [760, 580], [300, 400], [780, 230], [330, 70]];
+VEC.journey = s => { const d = 'M' + ROAD.map(p => p.join(' ')).join(' L'), ts = s.items.map(([, , w]) => wt(s, w)), t0 = ts[0] - .6, t1 = ts[ts.length - 1];
+  return `<div class="jbg"></div><div class="jwrap"><svg viewBox="0 0 1080 1200" class="jroad"><path d="${d}" stroke="#6B5B4B" stroke-width="96" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#8C7A66" stroke-width="80" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-width="8" stroke-dasharray="28 26" fill="none" class="jline"/></svg>
+    ${s.items.map(([im, label], i) => { const [x, y] = ROAD[i + 1], right = x < 540; return `<div class="mile pop" style="left:${right ? x + 60 : x - 330}px;top:${y - 90}px;animation-delay:${ts[i]}s"><img src="assets/${im}.webp"><b>${label}</b></div><div class="flag pop" style="left:${x - 22}px;top:${y - 70}px;animation-delay:${ts[i]}s"></div>`; }).join('')}
+    <div class="walker" style="offset-path:path('${d}');animation-delay:${t0}s;animation-duration:${t1 - t0}s"><svg viewBox="-110 -110 220 500" width="90">${person({ x: 0, y: 0, s: 1, ...BD, mood: 'happy' }).replace(/^<g class="" style="">/, '<g>')}</svg></div></div>
+    <div class="vtitle" style="top:200px"><div class="big" style="font-size:86px;color:#1E1A17;text-shadow:0 4px 0 #fff"><div class="slam">পুরো <em>যাত্রা</em> এক প্যাকেজে</div></div></div>`; };
+// the learner jumps for joy under confetti
+VEC.celebrate = s => `<svg class="vscene" viewBox="0 0 1080 1920">${BG.office()}<g class="jump">${person({ x: 540, y: 1030, s: 1.4, ...BD, mood: 'happy' })}</g></svg>
+  <div class="vtitle" style="top:230px"><div class="big" style="font-size:96px;color:#1E1A17;text-shadow:0 4px 0 #fff"><div class="slam">প্রতিটা গড়ে মাত্র</div><div class="slam" ${dl(.4)}><em>১৫০ টাকা</em></div></div></div>
+  <div class="confetti">${[...Array(60)].map((_, i) => `<i style="left:${(i * 89) % 1080}px;background:${['#FFC83D', '#E8232A', '#1FAF5A', '#3B82F6', '#A855F7'][i % 5]};animation-delay:${((i % 15) * .08).toFixed(2)}s;--r:${(i * 47) % 720}deg;--x:${((i * 53) % 300) - 150}px"></i>`).join('')}</div>`;

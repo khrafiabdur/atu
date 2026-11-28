@@ -54,8 +54,19 @@ function align(file, n) {
 
 (async () => {
   let timing = null;
+  let voiceFile = voice;
   if (voice) {
     timing = align(voice, P.scenes.length);
+    if (P.fill) { // stretch short scenes to their planned length by inserting silence into the voice
+      const starts = timing.dur.reduce((a, d, i) => a.concat(i ? a[i - 1] + timing.dur[i - 1] : 0), []);
+      const extra = P.scenes.map((s, i) => Math.max(0, s.dur - timing.dur[i]));
+      voiceFile = path.join(dir, 'out', id + '.voice.wav');
+      const fl = P.scenes.map((_, i) => `[0:a]atrim=${starts[i].toFixed(3)}:${i < P.scenes.length - 1 ? starts[i + 1].toFixed(3) : timing.total.toFixed(3)},asetpts=N/SR/TB,apad=pad_dur=${extra[i].toFixed(3)}[p${i}]`).join(';')
+        + ';' + P.scenes.map((_, i) => `[p${i}]`).join('') + `concat=n=${P.scenes.length}:v=0:a=1[a]`;
+      const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', voice, '-filter_complex', fl, '-map', '[a]', voiceFile], { encoding: 'utf8' });
+      if (r.status) throw new Error(r.stderr);
+      timing.dur = timing.dur.map((d, i) => +(d + extra[i]).toFixed(3));
+    }
     // sanity check: speaking time per scene vs text length; a wrong split shows up as an outlier
     P.scenes.forEach((s, i) => console.log(`${id} ${i + 1}: ${timing.speak[i].toFixed(1)}s  ${(s.say.length / timing.speak[i]).toFixed(1)} chars/s  ${s.say.slice(0, 40)}`));
   }
@@ -95,7 +106,7 @@ function align(file, n) {
   // mix: voice on top, music ducked under it, sound effects at their cues
   const args = ['-y', '-i', silent], lab = [], fl = [];
   let k = 1;
-  if (voice) { args.push('-i', voice); fl.push(`[${k}:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit[vo][vk]`); lab.push('[vo]'); k++; }
+  if (voice) { args.push('-i', voiceFile); fl.push(`[${k}:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit[vo][vk]`); lab.push('[vo]'); k++; }
   if (music) {
     args.push('-stream_loop', '-1', '-i', music);
     fl.push(`[${k}:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${len},afade=t=in:d=0.6,afade=t=out:st=${(len - 2).toFixed(2)}:d=2,volume=0.32[mu]`);

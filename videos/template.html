@@ -313,6 +313,54 @@ svg .pop, .headg { transform-box:fill-box; transform-origin:50% 100%; }
 .fl { background:#fff; color:#1E1A17; border-radius:30px; padding:26px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; font-size:42px; font-weight:700; border-bottom:12px solid var(--a); box-shadow:0 18px 40px #0007; animation:flDown .6s cubic-bezier(.2,1.2,.4,1) both; transform-origin:top; }
 @keyframes flDown { from { transform:rotateX(-100deg); opacity:0; } to { transform:none; opacity:1; } }
 .avg { font-size:62px; font-weight:700; background:#000a; border:4px solid var(--a); padding:10px 40px; border-radius:40px; }
+
+.cartwrap { position:absolute; left:0; right:0; top:190px; height:1500px; z-index:2; }
+.cflyer { position:absolute; left:0; top:0; width:150px; border-radius:6px; box-shadow:0 10px 24px #000a; animation:toCart .8s cubic-bezier(.3,.1,.4,1) both; }
+@keyframes toCart { from { transform:translate(var(--sx), var(--sy)) rotate(-60deg) scale(1.3); opacity:0; } 20% { opacity:1; } to { transform:translate(var(--ex), var(--ey)) rotate(var(--r)) scale(1); opacity:1; } }
+.cartsvg { position:absolute; left:0; top:0; width:1080px; height:1500px; z-index:3; }
+.cbadge { position:absolute; left:760px; top:700px; width:200px; height:110px; z-index:4; }
+.cbadge i { position:absolute; inset:0; background:#E8232A; color:#fff; font-style:normal; font-size:64px; font-weight:700; border-radius:60px; display:grid; place-items:center; box-shadow:0 10px 30px #0008; animation:pop .3s cubic-bezier(.2,1.5,.4,1) both; }
+.rcpt { width:720px; background:#FFFDF6; color:#1E1A17; padding:30px 44px 40px; font-weight:600; box-shadow:0 30px 60px #000b; animation:unroll 2.6s .1s linear both; -webkit-mask:linear-gradient(#000, #000) ; position:relative; }
+.rcpt::after { content:''; position:absolute; left:0; right:0; bottom:-24px; height:24px; background:linear-gradient(-45deg, transparent 12px, #FFFDF6 0) 0 0/24px 24px, linear-gradient(45deg, transparent 12px, #FFFDF6 0) 0 0/24px 24px; }
+@keyframes unroll { from { clip-path:inset(0 0 100% 0); } to { clip-path:inset(0 0 -40px 0); } }
+.rhead { text-align:center; font-size:50px; font-weight:700; border-bottom:4px dashed #999; padding-bottom:12px; margin-bottom:10px; }
+.rrow { display:flex; justify-content:space-between; font-size:40px; padding:5px 0; }
+.rtot { display:flex; justify-content:space-between; font-size:64px; font-weight:700; color:#E8232A; border-top:4px dashed #999; margin-top:12px; padding-top:12px; animation:slam .5s cubic-bezier(.2,1.2,.4,1) both; }
+.giftstage { position:absolute; left:0; right:0; top:190px; height:1200px; perspective:1600px; z-index:2; }
+.gbox { position:absolute; left:50%; top:760px; width:380px; height:380px; margin-left:-190px; transform-style:preserve-3d; animation:boxDrop .9s cubic-bezier(.3,.1,.5,1.3) both, boxSpin 8s 1s linear infinite; }
+@keyframes boxDrop { from { transform:translateY(-1400px) rotateX(-20deg) rotateY(-30deg); } to { transform:rotateX(-20deg) rotateY(-30deg); } }
+@keyframes boxSpin { from { transform:rotateX(-20deg) rotateY(-30deg); } to { transform:rotateX(-20deg) rotateY(330deg); } }
+.gface { position:absolute; inset:0; background:linear-gradient(90deg, transparent 43%, #FFC83D 43% 57%, transparent 57%), linear-gradient(#C8102E, #9E0B22); border:3px solid #7a0818; backface-visibility:visible; }
+.glid { position:absolute; inset:0; transform-style:preserve-3d; animation:lidOff 1s cubic-bezier(.3,.1,.5,1) both; }
+.gface.lid { inset:-20px; height:420px; background:linear-gradient(90deg, transparent 43%, #FFC83D 43% 57%, transparent 57%), linear-gradient(transparent 43%, #FFC83D 43% 57%, transparent 57%), #E8232A; transform-origin:center; }
+@keyframes lidOff { from { transform:translateY(-190px); } to { transform:translateY(-900px) rotateZ(35deg) rotateX(60deg); opacity:0; } }
+.burst { position:absolute; left:50%; top:760px; width:10px; height:10px; animation:fade .6s both; }
+.burst .rays { width:1400px; height:1400px; margin:-700px; }
+.gout { position:absolute; left:50%; top:900px; width:170px; margin-left:-85px; border-radius:8px; box-shadow:0 14px 30px #000a; animation:spiralOut 1s cubic-bezier(.2,.9,.3,1.1) both; }
+@keyframes spiralOut { from { transform:translate(0,0) scale(.1) rotateY(720deg); opacity:0; } to { transform:translate(var(--x), var(--y)) scale(1) rotateY(0); opacity:1; } }
+.tear { position:relative; font-size:140px; font-weight:700; height:160px; width:800px; color:var(--soft); }
+.tear span { position:absolute; inset:0; text-align:center; }
+.tear .h1 { clip-path:polygon(0 0, 48% 0, 54% 30%, 46% 60%, 52% 100%, 0 100%); animation:tearL 1s .3s ease-in both; }
+.tear .h2 { clip-path:polygon(48% 0, 100% 0, 100% 100%, 52% 100%, 46% 60%, 54% 30%); animation:tearR 1s .3s ease-in both; }
+@keyframes tearL { 0%,30% { transform:none; opacity:1; } to { transform:translate(-500px,200px) rotate(-40deg); opacity:0; } }
+@keyframes tearR { 0%,30% { transform:none; opacity:1; } to { transform:translate(500px,200px) rotate(40deg); opacity:0; } }
+.ptag { position:relative; width:560px; padding:40px 30px 30px; margin-top:-120px; background:var(--a); color:#111; border-radius:40px 40px 50px 50px; text-align:center; box-shadow:0 30px 60px #000a; transform-origin:50% -300px; animation:tagIn .7s cubic-bezier(.2,1.3,.4,1) both, swing 2.4s ease-in-out infinite alternate; }
+.ptag::before { content:''; position:absolute; left:50%; top:-300px; width:4px; height:310px; background:#ddd; }
+.ptag .hole { position:absolute; left:50%; top:16px; width:30px; height:30px; margin-left:-15px; border-radius:50%; background:#14100A; }
+.ptag small { display:block; font-size:48px; font-weight:700; margin-top:10px; } .ptag b { display:block; font-size:200px; line-height:1; } .ptag span { font-size:60px; font-weight:700; }
+@keyframes tagIn { from { transform:translateY(-1200px) rotate(-20deg); } to { transform:none; } }
+@keyframes swing { from { transform:rotate(-5deg); } to { transform:rotate(5deg); } }
+.jbg { position:absolute; inset:0; background:linear-gradient(#BFE6FF, #DDF3D2 30%, #9ED37E); }
+.jwrap { position:absolute; left:0; top:340px; width:1080px; height:1200px; z-index:2; }
+.jroad { position:absolute; inset:0; width:1080px; height:1200px; }
+.jline { animation:dash 2s linear infinite; } @keyframes dash { to { stroke-dashoffset:-108; } }
+.mile { position:absolute; display:flex; align-items:center; gap:12px; background:#fff; border-radius:24px; padding:10px 18px 10px 10px; box-shadow:0 12px 30px #0004; z-index:3; width:270px; }
+.mile img { width:80px; border-radius:6px; } .mile b { font-size:36px; color:#1E1A17; line-height:1.2; }
+.flag { position:absolute; width:44px; height:70px; z-index:2; background:linear-gradient(#E8232A, #E8232A) 6px 0/34px 30px no-repeat, linear-gradient(#333, #333) 0 0/6px 70px no-repeat; }
+.walker { position:absolute; left:0; top:0; z-index:4; offset-rotate:0deg; offset-anchor:45px 160px; animation:walk linear both; }
+@keyframes walk { from { offset-distance:0%; } to { offset-distance:100%; } }
+.jump { animation:jump .5s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
+@keyframes jump { from { transform:translateY(0); } to { transform:translateY(-120px); } }
 </style>
 </head>
 <body>
@@ -353,6 +401,8 @@ const FULL = {
 };
 FULL.siteHook = s => VEC.siteHook(s);
 FULL.dialog = s => VEC.dialog(s);
+FULL.journey = s => VEC.journey(s);
+FULL.celebrate = s => VEC.celebrate(s);
 FULL.zoom = s => `<div class="dark">${FULL.photo(s)}</div>`;
 const B = {
   chaos: s => {
@@ -464,6 +514,12 @@ function cues(s, i) {
     case 'reveal': add((wt(s, s.at) || 1.2) - .9, 'whoosh', .4); add(wt(s, s.at) || 1.2, 'cash', .7); add(wt(s, s.saveAt) || 2.4, 'ding', .45); break;
     case 'hero': add(.2, 'whoosh', .4); break;
     case 'flips': s.items.forEach(([, , w]) => add(wt(s, w), 'pop', .4)); break;
+    case 'cart': { let t = .3; s.items.forEach(([, w]) => { t = w ? wt(s, w) : t + .35; add(t + .6, 'pop', .4); }); add(wt(s, s.full) || s.dur - 2, 'buzz', .4); break; }
+    case 'receipt': add(.1, 'whoosh', .3); add(wt(s, s.at) || 2, 'buzz', .55); break;
+    case 'gift': add(.8, 'pop', .6); add(wt(s, s.at) || 1.6, 'whoosh', .5); add((wt(s, s.at) || 1.6) + .2, 'ding', .5); break;
+    case 'tag': add(.3, 'whoosh', .4); add(wt(s, s.at) || 1.2, 'cash', .7); add(wt(s, s.saveAt) || 2.7, 'ding', .45); break;
+    case 'journey': s.items.forEach(([, , w]) => add(wt(s, w), 'pop', .45)); break;
+    case 'celebrate': add(0, 'ding', .5); break;
     case 'cta3d': add(.6, 'pop'); add(wt(s, 'আজই') || 2, 'ding', .45); break;
   }
   return c.filter(x => x[0] >= 0 && x[0] < s.dur);
