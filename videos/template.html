@@ -303,7 +303,7 @@ const B = {
   },
   forget: s => `<div class="content"><div class="fgrid">${[...'学习中文汉字朋友老师你好谢谢再见工作吃饭喝水'].map((c, i) => `<div class="zh" ${d(1.2 + i * .1)}>${c}</div>`).join('')}</div><div class="big">${lines(s.big, 'up', .3)}</div></div>`,
   orbit: s => `<div class="content"><div class="orb"><div class="core"><div class="zh">${s.ch}</div></div><div class="ring">${s.ring.map((w, i) => { const a = i / s.ring.length * 2 * Math.PI; return `<div style="transform:translate(${Math.cos(a) * 360}px,${Math.sin(a) * 360}px)"><span><b ${d(.6 + i * .3)}>${w}</b></span></div>`; }).join('')}</div></div><div class="sinfo up" ${d(1)}><span class="py" style="color:var(--soft)">${s.py}</span><span class="bn" style="color:var(--a)">${s.bn}</span></div></div>`,
-  trees: s => `<div class="content"><div class="trees">${[['木', 'গাছ', 't1'], ['林', 'বন', 't2'], ['森', 'ঘন জঙ্গল', 't3']].map(([c, b, k]) => `<div class="tstep ${k}"><div class="zh">${c}</div><div class="bn">${b}</div></div>`).join('')}</div><div class="sub fade" ${d(.3)}>木 + 木 = 林 · 木 + 木 + 木 = 森</div></div>`,
+  trees: s => { const a2 = wt(s, '林') || 1.8, a3 = wt(s, 'তিনটা') || 3.6, st = { t1: `animation-duration:${a2 + .1}s`, t2: `animation-delay:${a2}s;animation-duration:${a3 - a2 + .1}s`, t3: `animation-delay:${a3}s` }; return `<div class="content"><div class="trees">${[['木', 'গাছ', 't1'], ['林', 'বন', 't2'], ['森', 'ঘন জঙ্গল', 't3']].map(([c, b, k]) => `<div class="tstep ${k}" style="${st[k]}"><div class="zh">${c}</div><div class="bn">${b}</div></div>`).join('')}</div><div class="sub fade" ${d(.3)}>木 + 木 = 林 · 木 + 木 + 木 = 森</div></div>`; },
   cover: s => `<div class="content"><div class="cover3d ${s.wide ? 'wide' : ''}"><img src="${U(P.cover)}"></div><div class="ptitle up" ${d(.8)}>${P.title}</div></div>`,
   shot: s => { const r = R(s.img), w = Math.min(900, 1050 * r); return `<div class="content"><div class="shot" style="width:${w}px"><img src="${U(s.img)}"></div>${chips(s.chips, 1)}</div>`; },
   phone: s => { const h = s.pages.reduce((a, p) => a + 440 / R(p) + 6, 0); return `<div class="content" style="gap:30px">${chips(s.chips, .5)}<div class="phone"><div class="screen"><div class="scroll" style="--dy:${-(h - 890)}px;animation-duration:${s.dur - .8}s;animation-delay:.6s">${s.pages.map(p => `<img src="${U(p)}">`).join('')}</div></div></div></div>`; },
@@ -314,8 +314,8 @@ const B = {
   words: s => `<div class="content"><div class="words">${s.items.map(([z, p, b], i) => `<div class="word left" ${d(.2 + i * (s.dur - 1.2) / s.items.length)}><div class="zh">${z}</div><div><div class="py">${p}</div><div class="bn">${b}</div></div></div>`).join('')}</div></div>`,
   stroke: s => {
     const h = (window.HANZI || {})[s.hanzi];
-    const svg = h ? `<svg viewBox="0 0 1024 1024"><g transform="scale(1,-1) translate(0,-900)">${h.strokes.map(p => `<path class="ghost" d="${p}"/>`).join('')}${h.strokes.map((p, k) => `<clipPath id="c${k}"><path d="${p}"/></clipPath><path class="stk" clip-path="url(#c${k})" d="M${h.medians[k].map(q => q.join(' ')).join(' L')}" ${d(1.6 + k * 1.3)}/>`).join('')}</g></svg>` : `<div class="zh" style="font-size:560px;line-height:660px;color:#1E1A17">${s.ch}</div>`;
-    return `<div class="content"><div class="grid pop">${svg}</div><div class="sinfo up" ${d(1.6 + 4 * 1.3)}><span class="py">${s.py}</span><span class="bn">${s.bn}</span></div></div>`;
+    const svg = h ? `<svg viewBox="0 0 1024 1024"><g transform="scale(1,-1) translate(0,-900)">${h.strokes.map(p => `<path class="ghost" d="${p}"/>`).join('')}${h.strokes.map((p, k) => `<clipPath id="c${k}"><path d="${p}"/></clipPath><path class="stk" clip-path="url(#c${k})" d="M${h.medians[k].map(q => q.join(' ')).join(' L')}" ${d(strokeAt(s, k))}/>`).join('')}</g></svg>` : `<div class="zh" style="font-size:560px;line-height:660px;color:#1E1A17">${s.ch}</div>`;
+    return `<div class="content"><div class="grid pop">${svg}</div><div class="sinfo up" ${d(strokeAt(s, 3) + 1)}><span class="py">${s.py}</span><span class="bn">${s.bn}</span></div></div>`;
   },
   teacher: s => `<div class="content"><div class="photo"><img src="assets/img/rafi.webp"></div><div class="name up" ${d(.5)}>আবদুর রাফি</div><div class="line up" ${d(.9)}>${s.line}</div></div>`,
   review: s => `<div class="content"><div class="stars">${[0, 1, 2, 3, 4].map(i => `<span class="pop" ${d(.3 + i * .12)}>${STAR}</span>`).join('')}</div><div class="quote up" ${d(.6)}>${s.quote}</div><div class="who up" ${d(1)}>${s.who}</div></div>`,
@@ -338,7 +338,7 @@ function build(s, i) {
 // caption chunks: words timed by length across the scene, split at punctuation or ~22 chars
 function chunks(s) {
   const w = s.say.split(/\s+/), lead = .15, tail = Math.min(.6, s.dur * .12);
-  const total = w.reduce((a, x) => a + x.length + 2, 0), span = s.dur - lead - tail;
+  const total = w.reduce((a, x) => a + x.length + 2, 0), span = s.speak ? s.speak - lead : s.dur - lead - tail;
   let t = lead, out = [], cur = [];
   w.forEach((x, i) => {
     const dt = (x.length + 2) / total * span;
@@ -349,6 +349,8 @@ function chunks(s) {
   return out;
 }
 
+// with a voice track, scene lengths come from the recording (render.js injects TIMING)
+if (window.TIMING) P.scenes.forEach((s, i) => { s.dur = TIMING.dur[i]; s.speak = TIMING.speak[i]; });
 const starts = []; let acc = 0;
 P.scenes.forEach(s => { starts.push(acc); acc += s.dur; s.chunks = chunks(s); });
 const LEN = acc;
@@ -372,6 +374,34 @@ const imgs = new Set(['assets/img/rafi.webp', 'assets/img/logo.webp', P.cover &&
 JSON.stringify(P.scenes).replace(/"((?:site|img)\/[\w-]+)"/g, (_, n) => imgs.add(U(n)));
 window.ready = Promise.all([...imgs].filter(Boolean).map(src => { const im = new Image(); im.src = src; return im.decode().catch(() => console.error('missing ' + src)); })).then(() => document.fonts.ready);
 window.LEN = LEN;
+function strokeAt(s, k) { const w = ['আড়াআড়ি', 'লম্বা', 'বাম,', 'ডান'][k]; return (s.speak && wt(s, w)) || 1.6 + k * 1.3; }
+// sound cues per scene: [time in scene, sound, volume]
+function cues(s, i) {
+  const c = i ? [[0, 'whoosh', .35]] : [], at = (w, f) => (w ? wt(s, w) : f);
+  const add = (t, n, v = .5) => c.push([t, n, v]);
+  switch (s.t) {
+    case 'dialog': (s.lines || []).forEach(l => add(l.w ? wt(s, l.w) : (l.at ?? .5), 'pop')); (s.marks || []).slice(0, 1).forEach(([, , , w]) => add(w ? wt(s, w) : .6, 'buzz', .3)); break;
+    case 'siteHook': add(.4, 'pop'); add(wt(s, 'আর'), 'buzz', .3); break;
+    case 'icons': s.items.forEach(([, , w, , bd], k) => { const t = w ? wt(s, w) : .3 + k * .4; add(t, 'pop'); if (bd) add(t + .35, bd === '✓' ? 'ding' : 'buzz', .35); }); break;
+    case 'counts': s.nums.forEach(([, , , w], k) => add(w ? wt(s, w) : k * .5, 'pop')); s.topics.forEach(([, , w]) => add(wt(s, w), 'pop')); break;
+    case 'vs': add(.1, 'pop'); add(wt(s, 'না'), 'buzz', .4); s.right.forEach(r => add(wt(s, r[3]), 'pop')); break;
+    case 'translate': add(.3, 'pop'); add(wt(s, 'মানে') || 1.5, 'ding', .4); break;
+    case 'calendar': add(.3, 'pop'); add(wt(s, 'ফোন') || s.dur - 1.5, 'ding', .4); break;
+    case 'chaos': [.1, .5, .9, 1.3].forEach(t => add(t, 'pop', .35)); break;
+    case 'orbit': add(0, 'pop'); [.6, .9, 1.2].forEach(t => add(t, 'pop', .3)); break;
+    case 'words': s.items.forEach((_, k) => add(.2 + k * (s.dur - 1.2) / s.items.length, 'pop')); break;
+    case 'book': case 'cover': case 'shot': case 'review': add(.9, 'ding', .35); break;
+    case 'phone': case 'title': add(.6, 'pop'); break;
+    case 'stroke': [0, 1, 2, 3].forEach(k => add(strokeAt(s, k), 'pop', .3)); break;
+    case 'trees': add(wt(s, '林') || 1.8, 'pop'); add(wt(s, 'তিনটা') || 3.6, 'pop'); break;
+    case 'teacher': add(.1, 'pop'); break;
+    case 'batch': add(1.4, 'pop'); add(2.6, 'pop'); break;
+    case 'price': add(s.big ? .3 : 1.1, 'cash', .6); break;
+    case 'cta': add(.3, 'ding', .45); break;
+  }
+  return c.filter(x => x[0] >= 0 && x[0] < s.dur);
+}
+window.CUES = P.scenes.flatMap((s, i) => cues(s, i).map(([t, n, v]) => [+(starts[i] + t).toFixed(3), n, v]));
 if (!navigator.webdriver) window.ready.then(() => { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % LEN); requestAnimationFrame(loop); })(); });
 </script>
 </body>
