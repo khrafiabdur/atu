@@ -10,6 +10,10 @@ const THEMES = {
   royal:  { a: '#FFD23F', b: '#1A0F45', c: '#2E1B78', ink: '#fff', soft: '#D7D0F5' },
   site:   { a: '#FF8A00', b: '#141414', c: '#2B2B2B', ink: '#fff', soft: '#E0E0E0', stripes: true },
   red:    { a: '#FFD23F', b: '#9E0B22', c: '#C8102E', ink: '#fff', soft: '#FFD9DE' },
+  wok:    { a: '#FFB627', b: '#3A1206', c: '#6B2410', ink: '#fff', soft: '#F6D8C0' },
+  travel: { a: '#FF9F1C', b: '#0B1D2E', c: '#163A5C', ink: '#fff', soft: '#CFE0F0' },
+  mic:    { a: '#2EE6A6', b: '#0D1B2A', c: '#1B3A4B', ink: '#fff', soft: '#CDEFE5' },
+  gold:   { a: '#FFC83D', b: '#14100A', c: '#33270F', ink: '#fff', soft: '#EADFC4' },
 };
 const PRODUCTS = [
   {
@@ -122,6 +126,58 @@ const PRODUCTS = [
       { t: 'teacher', dur: 4.5, line: '৭ বছরের অভিজ্ঞ দোভাষী ও শিক্ষক', say: 'পড়াবেন আবদুর রাফি, ৭ বছরের অভিজ্ঞ দোভাষী ও শিক্ষক।' },
       { t: 'price', dur: 6, big: '৫০% ছাড়', sub: '৪ বছর পূর্তি অফার · সিট সীমিত', say: 'চাইনিজ পাঠশালার ৪ বছর পূর্তিতে ৫০% ছাড়। সিট সীমিত।' },
       { t: 'cta', dur: 7.5, say: 'আপনার ব্যাচ বেছে নিয়ে আজই WhatsApp করুন, লিংক কমেন্টে।' },
+    ],
+  },
+  {
+    id: 'cook', len: 40, theme: 'wok', title: 'ঘরে চাইনিজ রান্না ইবুক', cover: 'new/cookbook',
+    scenes: [
+      { t: 'dialog', dur: 5, bg: 'kitchen', solo: true, soloX: 380, L: 'bd', Lx: { mood: 'happy' }, marks: [[470, 860, '?']], big: 'চাইনিজ খাবার\n<em>ঘরেই বানাবেন?</em>', say: 'রেস্টুরেন্টের মতো ফ্রাইড রাইস আর চাওমিন, ঘরেই বানাতে চান?' },
+      { t: 'icons', dur: 5, items: [['eng', 'রেসিপি ইংরেজিতে', 'রেসিপি', null, '✗'], ['bowl', 'উপকরণ অচেনা', 'উপকরণ', null, '?'], ['scale', 'মাপ বোঝা যায় না', 'মাপ', null, '?']], say: 'কিন্তু রেসিপি ইংরেজিতে, উপকরণ চেনেন না, মাপ বোঝেন না।' },
+      { t: 'book', dur: 4.5, w: 520, say: 'তাই ঘরে চাইনিজ রান্না ইবুক। ৪৭টি রেসিপি, সম্পূর্ণ বাংলায়।' },
+      { t: 'phone', dur: 5.5, pages: ['new/cookbook-p3', 'new/cookbook-p4', 'new/cookbook-p2', 'new/cookbook-p1'], chips: [['২৩৫', 'পর্যায় চিত্র'], ['১৯১', 'পৃষ্ঠা']], say: 'রান্নার ২৩৫টি পর্যায় চিত্র, বাজারের তালিকা থেকে পরিবেশন পর্যন্ত।' },
+      { t: 'translate', dur: 5.5, zh: '番茄炒蛋', py: 'fānqié chǎo dàn', bn: 'টমেটো দিয়ে ডিম ভাজি', say: 'প্রতিটা খাবারের চীনা নাম আর পিনইন। যেমন 番茄炒蛋, মানে টমেটো দিয়ে ডিম ভাজি।' },
+      { t: 'icons', dur: 5.5, items: [['bowl', 'ফ্রাইড রাইস', 'ফ্রাইড'], ['lantern', 'উৎসবের খাবার', 'উৎসবের'], ['pot', 'হটপট', 'হটপট'], ['flame', 'BBQ ও উইঘুর', 'BBQ']], say: 'ফ্রাইড রাইস, উৎসবের খাবার, হটপট, BBQ আর উইঘুর খাবার।' },
+      { t: 'price', dur: 4, old: '৫৯৯', now: '১৯৯', say: '৫৯৯ টাকার ইবুক এখন মাত্র ১৯৯ টাকা।' },
+      { t: 'cta', dur: 5, say: 'WhatsApp করুন, লিংক কমেন্টে।' },
+    ],
+  },
+  {
+    id: 'survival', len: 40, theme: 'travel', title: 'China Survival Kit', cover: 'new/survival',
+    scenes: [
+      { t: 'dialog', dur: 5, bg: 'airport', L: 'bd', Lx: { mood: 'shock', sweat: true }, R: 'cn', Rx: { shirt: '#1E3A5F', mood: 'happy' }, extra: '<g transform="translate(150,1300)"><rect x="0" y="0" width="120" height="170" rx="14" fill="#C8102E"/><rect x="40" y="-30" width="40" height="34" rx="8" fill="none" stroke="#1E1A17" stroke-width="8"/><rect x="0" y="60" width="120" height="10" fill="#9E0B22"/></g>', lines: [{ side: 'R', zh: '请出示护照。', bn: 'পাসপোর্ট দেখান।', at: 1.2 }], marks: [[330, 860, '?']], big: 'প্রথমবার\n<em>চীনে যাচ্ছেন?</em>', say: 'প্রথমবার চীনে যাচ্ছেন? বিমানবন্দরেই প্রশ্ন শুরু।' },
+      { t: 'icons', dur: 5.5, items: [['taxi', 'ট্যাক্সি', 'ট্যাক্সি', null, '?'], ['hotel', 'হোটেল', 'হোটেল', null, '?'], ['bowl', 'হালাল খাবার', 'হালাল', null, '?'], ['hospital', 'হাসপাতাল', 'হাসপাতাল', null, '?']], say: 'ট্যাক্সি, হোটেল, হালাল খাবার, হাসপাতাল, সবখানে চাইনিজ লাগবে।' },
+      { t: 'book', dur: 5, w: 520, say: 'তাই China Survival Kit ইবুক। চীনে নতুন জীবনের ব্যবহারিক বাংলা গাইড।' },
+      { t: 'phone', dur: 5, pages: ['new/survival-p2', 'new/survival-p1', 'new/survival-p5'], chips: [['২৬', 'লেসন'], ['৯৩', 'পৃষ্ঠা']], say: '২৬টি লেসন, প্রতিটা বাক্য চাইনিজ, পিনইন আর বাংলা উচ্চারণসহ।' },
+      { t: 'translate', dur: 5, zh: '有清真菜吗？', py: 'Yǒu qīngzhēn cài ma?', bn: 'হালাল খাবার আছে?', say: 'যেমন 有清真菜吗? মানে, হালাল খাবার আছে?' },
+      { t: 'icons', dur: 5.5, items: [['deal', 'ব্যবসা ও মিটিং', 'ব্যবসার'], ['factory', '১০টি খাতের শব্দ', '১০টি'], ['cap', 'শিক্ষার্থীদের প্রস্তুতি', 'শিক্ষার্থীদের']], say: 'সাথে ব্যবসার মিটিং, ১০টি খাতের শব্দ, আর চীনে পড়তে যাওয়া শিক্ষার্থীদের প্রস্তুতি।' },
+      { t: 'price', dur: 4, old: '৪৯৯', now: '১৯৯', say: '৪৯৯ টাকার ইবুক এখন মাত্র ১৯৯ টাকা।' },
+      { t: 'cta', dur: 5, say: 'WhatsApp করুন, লিংক কমেন্টে।' },
+    ],
+  },
+  {
+    id: 'spokenbook', len: 40, theme: 'mic', title: 'স্পোকেন চাইনিজ: Basic to Fluent', cover: 'new/spoken',
+    scenes: [
+      { t: 'dialog', dur: 5, bg: 'office', L: 'cn', Lx: { shirt: '#1E3A5F' }, R: 'bd', Rx: { mood: 'shock', sweat: true }, lines: [{ side: 'L', zh: '请介绍一下你自己。', bn: 'নিজের পরিচয় দিন।', at: .4 }, { side: 'R', text: '...', at: 2.8, top: 1000 }], big: 'ইন্টারভিউতে\n<em>চাইনিজে পরিচয়?</em>', titleAt: 'চাইনিজে', say: 'ইন্টারভিউতে চাইনিজে নিজের পরিচয় দিতে বললে, আটকে যান?' },
+      { t: 'book', dur: 4.5, w: 520, say: 'স্পোকেন চাইনিজ: Basic to Fluent ইবুক। HSKK-এর সহায়ক বই, বাংলায়।' },
+      { t: 'icons', dur: 5, items: [['abc', 'শুরু', '初级', '初级'], ['chat', 'মাঝারি', '中级', '中级'], ['mic', 'উন্নত', '高级', '高级']], say: 'তিন লেভেলে ৩৬টি লেসন: 初级, 中级, 高级।' },
+      { t: 'phone', dur: 5.5, pages: ['new/spoken-p1', 'new/spoken-p2', 'new/spoken-p3', 'new/spoken-p4'], chips: [['৩৬', 'লেসন'], ['৮৩', 'পৃষ্ঠা']], say: 'প্রতিটা শব্দে ক্যারেক্টার, পিনইন, বাংলা অর্থ আর বাংলা উচ্চারণ।' },
+      { t: 'icons', dur: 5.5, items: [['speak', 'টোন', 'টোন'], ['chat', 'গল্প বলা', 'গল্প'], ['scroll', 'প্রবাদ', 'প্রবাদ'], ['cv', 'ইন্টারভিউ', 'ইন্টারভিউ']], say: 'টোন থেকে শুরু করে গল্প বলা, প্রবাদ আর ইন্টারভিউ পর্যন্ত।' },
+      { t: 'dialog', dur: 5, bg: 'office', L: 'cn', Lx: { shirt: '#1E3A5F', mood: 'happy' }, R: 'bd', Rx: { mood: 'happy' }, lines: [{ side: 'R', zh: '我来自孟加拉国。', bn: 'আমি বাংলাদেশ থেকে এসেছি।', at: .3 }, { side: 'L', zh: '很好！', at: 2.8, top: 1000 }], say: 'সাথে বোনাস, নিজের পরিচয় দেওয়ার পুরো ছক।' },
+      { t: 'price', dur: 4.5, old: '৫৯৯', now: '১৯৯', say: '৫৯৯ টাকার ইবুক এখন মাত্র ১৯৯ টাকা।' },
+      { t: 'cta', dur: 5, say: 'WhatsApp করুন, লিংক কমেন্টে।' },
+    ],
+  },
+  {
+    id: 'bundle', len: 60, theme: 'gold', title: 'চাইনিজ পাঠশালা কমপ্লিট প্যাকেজ', cover: '',
+    scenes: [
+      { t: 'dialog', dur: 5, bg: 'desk', solo: true, soloX: 330, L: 'bd', Lx: { mood: 'shock', sweat: true }, marks: [[420, 860, '?'], [250, 880, '?']], big: 'আলাদা আলাদা\n<em>কিনবেন কেন?</em>', say: 'চাইনিজ শেখার জন্য আলাদা আলাদা বই আর কোর্স কিনবেন কেন?' },
+      { t: 'covers', dur: 11, big: '<em>৫টি</em> জনপ্রিয় ইবুক', cols: 3, items: [['site/hsk-cover', 'HSK,'], ['img/words1000', '১০০০'], ['img/characters', 'চীনা'], ['img/interpreter', 'দোভাষীর'], ['img/newbook', 'বাংলায়']], say: 'পাচ্ছেন আমাদের ৫টি জনপ্রিয় ইবুক: HSK, ১০০০ শব্দ, চীনা অক্ষর, দোভাষীর চাবিকাঠি, বাংলায় চাইনিজ শিখুন।' },
+      { t: 'covers', dur: 8, big: 'সাথে <em>নতুন ৩টি</em>', items: [['new/cookbook', 'রান্না,', 'নতুন'], ['new/survival', 'Survival', 'নতুন'], ['new/spoken', 'স্পোকেন', 'নতুন']], say: 'সাথে নতুন তিনটি ইবুক: ঘরে চাইনিজ রান্না, China Survival Kit আর স্পোকেন চাইনিজ।' },
+      { t: 'courses', dur: 7, items: [['img/course-bangla', '৪৪ লেসন · বাংলায় চাইনিজ', '৪৪'], ['img/course-interpreter', '৪০ লেসন · চীনা দোভাষী', '৪০']], say: 'আর দুটি ভিডিও কোর্স: ৪৪ লেসনের বাংলায় চাইনিজ কোর্স, আর ৪০ লেসনের চীনা দোভাষী কোর্স।' },
+      { t: 'counts', dur: 7, nums: [['৮', 'ইবুক', 'book'], ['২', 'ভিডিও কোর্স', 'play']], topics: [['word', 'HSK', 'HSK,'], ['mic', 'স্পোকেন', 'স্পোকেন,'], ['helmet', 'দোভাষী', 'দোভাষী,']], say: 'HSK, স্পোকেন, দোভাষী, চীনে বসবাস, শূন্য থেকে পুরো পথ এক প্যাকেজে।' },
+      { t: 'price', dur: 8, old: '৩,৭৯৪', now: '১,৪৯৯', save: '২,২৯৫ টাকা সাশ্রয়', say: 'আলাদা কিনলে ৩৭৯৪ টাকা, প্যাকেজে মাত্র ১৪৯৯ টাকা!' },
+      { t: 'icons', dur: 6, items: [['phone', 'ফোন বা ল্যাপটপে', 'ফোন'], ['gift', '২,২৯৫ টাকা সাশ্রয়', 'বাঁচবে']], say: 'সবকিছু ফোন বা ল্যাপটপে, আর বাঁচবে ২২৯৫ টাকা।' },
+      { t: 'cta', dur: 8, say: 'পুরো প্যাকেজ নিতে WhatsApp করুন, লিংক কমেন্টে।' },
     ],
   },
 ];

@@ -65,6 +65,14 @@ Object.assign(ICON, {
   grammar: '<rect x="6" y="14" width="18" height="36" rx="4" fill="#3B82F6"/><rect x="28" y="14" width="12" height="36" rx="4" fill="#E8232A"/><rect x="44" y="14" width="14" height="36" rx="4" fill="#1FAF5A"/>',
   sentence: '<path d="M6 10 H58 V42 H24 L12 54 V42 H6Z" fill="#1FAF5A"/><path d="M14 22 H50 M14 32 H40" stroke="#fff" stroke-width="4"/>',
 });
+Object.assign(ICON, {
+  scale: '<rect x="8" y="40" width="48" height="16" rx="4" fill="#9AA5B1"/><path d="M14 40 Q32 8 50 40Z" fill="#E8E8E8" stroke="#9AA5B1" stroke-width="3"/><path d="M32 40 L42 22" stroke="#E8232A" stroke-width="4"/>',
+  pot: '<path d="M6 26 H58 V44 Q58 56 32 56 Q6 56 6 44Z" fill="#E8232A"/><rect x="2" y="22" width="60" height="8" rx="4" fill="#B71C1C"/><path d="M22 18 Q18 10 22 4 M32 18 Q28 10 32 4 M42 18 Q38 10 42 4" stroke="#9AA5B1" stroke-width="3" fill="none"/>',
+  flame: '<path d="M32 4 Q48 22 46 38 Q44 56 32 58 Q20 56 18 40 Q16 28 26 18 Q26 30 32 32 Q30 18 32 4Z" fill="#FF7A00"/><path d="M32 30 Q40 40 38 48 Q36 56 32 56 Q26 56 26 48 Q26 40 32 30Z" fill="#FFC400"/>',
+  taxi: '<path d="M8 40 L14 24 H50 L56 40Z" fill="#FFC400"/><rect x="4" y="38" width="56" height="12" rx="4" fill="#FFC400"/><rect x="24" y="16" width="16" height="8" fill="#1E1A17"/><path d="M18 28 H30 V38 H14Z M34 28 H46 L50 38 H34Z" fill="#7EC8F2"/><circle cx="16" cy="52" r="6" fill="#1E1A17"/><circle cx="48" cy="52" r="6" fill="#1E1A17"/>',
+  hotel: '<rect x="12" y="8" width="40" height="50" fill="#3B6FB6"/><rect x="18" y="14" width="28" height="10" fill="#FFC400"/><text x="32" y="23" font-size="9" text-anchor="middle" font-weight="700" fill="#1E1A17" font-family="sans-serif">HOTEL</text><path d="M18 30 h8 v6 h-8z M38 30 h8 v6 h-8z M18 40 h8 v6 h-8z M38 40 h8 v6 h-8z" fill="#CFE3FF"/><rect x="28" y="46" width="8" height="12" fill="#1E1A17"/>',
+  hospital: '<rect x="8" y="12" width="48" height="44" rx="6" fill="#fff" stroke="#E8232A" stroke-width="4"/><path d="M28 22 h8 v10 h10 v8 h-10 v10 h-8 v-10 h-10 v-8 h10z" fill="#E8232A"/>',
+});
 const icon = (n, w = 120) => `<svg viewBox="0 0 64 64" width="${w}" height="${w}">${ICON[n]}</svg>`;
 
 const VEC = {
@@ -126,6 +134,10 @@ const BG = {
   exam: () => `<rect width="1080" height="1920" fill="#F1EDE4"/><rect x="290" y="520" width="500" height="130" rx="14" fill="#C8102E"/><text x="540" y="615" font-size="86" text-anchor="middle" fill="#fff" font-family="Noto Sans SC" font-weight="700">HSK 考试</text><circle cx="940" cy="760" r="70" fill="#fff" stroke="#1E1A17" stroke-width="10"/><path d="M940 760 V715 M940 760 L970 778" stroke="#1E1A17" stroke-width="8" class="clockh" style="transform-origin:940px 760px"/>${[[120, 860], [420, 860], [720, 860]].map(([x, y]) => `<rect x="${x}" y="${y}" width="240" height="20" fill="#8D5A3B"/><rect x="${x + 20}" y="${y + 20}" width="12" height="120" fill="#8D5A3B"/><rect x="${x + 208}" y="${y + 20}" width="12" height="120" fill="#8D5A3B"/>`).join('')}${ground('#D8CFBF')}`,
   gallery: () => `<rect width="1080" height="1920" fill="#EFE6D6"/><rect x="140" y="520" width="560" height="500" fill="#C9A227"/><rect x="175" y="555" width="490" height="430" fill="#FFF9EE"/><text x="420" y="880" font-size="320" text-anchor="middle" fill="#1E1A17" font-family="Noto Sans SC" font-weight="700">龍</text><rect x="0" y="1380" width="1080" height="30" fill="#8D5A3B"/>${ground('#CBB89A')}`,
 };
+Object.assign(BG, {
+  kitchen: () => `<rect width="1080" height="1920" fill="#FCEBD5"/>${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${k * 180}" y="420" width="180" height="180" fill="${k % 2 ? '#F6D9B6' : '#FBE6CC'}"/>`).join('')}<rect x="60" y="620" width="300" height="200" rx="14" fill="#8D5A3B"/><rect x="80" y="640" width="120" height="160" rx="8" fill="#A9714B"/><rect x="220" y="640" width="120" height="160" rx="8" fill="#A9714B"/><rect x="0" y="1180" width="1080" height="40" fill="#C9C9C9"/><rect x="0" y="1220" width="1080" height="700" fill="#8D5A3B"/><rect x="640" y="1120" width="320" height="60" rx="10" fill="#333"/><path d="M660 1120 Q800 1210 940 1120Z" fill="#1E1A17"/><path d="M700 1080 Q690 1020 710 960 M800 1070 Q790 1000 810 930 M900 1080 Q890 1020 910 960" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7" class="steam"/>${[[720, 1110], [790, 1104], [860, 1110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#FFC400"/>`).join('')}<g transform="translate(900,260)"><rect x="-4" y="-60" width="8" height="40" fill="#FFC400"/><ellipse cx="0" cy="20" rx="70" ry="60" fill="#E8232A"/><rect x="-14" y="76" width="28" height="40" fill="#FFC400"/></g>`,
+  airport: () => `<rect width="1080" height="1920" fill="#DCEAF5"/><rect x="0" y="560" width="1080" height="420" fill="#A8CFEA"/><path d="M0 560 H1080 M270 560 V980 M540 560 V980 M810 560 V980" stroke="#fff" stroke-width="14"/><g transform="translate(760,760) rotate(-12)"><rect x="-150" y="-16" width="300" height="32" rx="16" fill="#fff"/><path d="M-30 0 L-90 -90 L-50 -90 L40 0Z M-30 0 L-90 90 L-50 90 L40 0Z M120 0 L150 -50 L165 -50 L150 0Z" fill="#fff"/></g><rect x="120" y="1000" width="840" height="150" rx="12" fill="#1E1A17"/><text x="540" y="1095" font-size="64" text-anchor="middle" fill="#FFC400" font-family="Noto Sans SC" font-weight="700">出发 DEPARTURES</text>${ground('#C7D2DC')}`,
+});
 const CN = { skin: '#F1C9A0', shirt: '#2D6CB5' }, BD = { skin: '#A86B45', shirt: '#1FAF5A' };
 // dialog: two people (L, R), speech bubbles in order, optional title and reaction marks
 VEC.dialog = s => {
@@ -157,3 +169,10 @@ VEC.rain = s => { const ch = [...'学习中文汉字朋友老师你好谢谢再�
 // the basic strokes, numbered
 VEC.strokeset = s => `<div class="content">${s.big ? `<div class="big" style="font-size:96px">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(i * .25)}>${l}</div>`).join('')}</div>` : ''}
   <div class="sset">${[['一', 'আড়াআড়ি'], ['丨', 'লম্বা'], ['丿', 'বাম'], ['㇏', 'ডান'], ['丶', 'ফোঁটা']].map(([c, l], i) => `<div class="ss pop" ${dl(.8 + i * .45)}><i>${'১২৩৪৫'[i]}</i><div class="zh">${c}</div><span>${l}</span></div>`).join('')}</div></div>`;
+
+// book covers popping into a grid as each one is named; items: [img, word, badge?]
+VEC.covers = s => { const n = s.items.length, cols = s.cols || (n > 4 ? 4 : n), w = Math.min(300, (960 - (cols - 1) * 20) / cols);
+  return `<div class="content">${s.big ? `<div class="big" style="font-size:92px">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(i * .25)}>${l}</div>`).join('')}</div>` : ''}
+  <div class="cgrid" style="grid-template-columns:repeat(${cols},${w}px)">${s.items.map(([im, w2, b], i) => `<div class="cv pop" ${dl(w2 ? wt(s, w2) : .3 + i * .3)}><img src="assets/${im}.webp">${b ? `<i class="nb">${b}</i>` : ''}</div>`).join('')}</div></div>`; };
+// the two courses, stacked, each with its label when spoken
+VEC.courses = s => `<div class="content" style="gap:30px">${s.items.map(([im, label, w2]) => `<div class="crs pop" ${dl(wt(s, w2))}><img src="assets/${im}.webp"><b>${label}</b></div>`).join('')}</div>`;

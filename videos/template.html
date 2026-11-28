@@ -254,6 +254,14 @@ svg .pop, .headg { transform-box:fill-box; transform-origin:50% 100%; }
 .ss .zh { font-size:120px; line-height:1.1; } .ss span { font-size:38px; font-weight:700; color:#C8102E; }
 .ss i { position:absolute; top:-22px; left:-10px; width:64px; height:64px; border-radius:50%; background:var(--a); color:#111; font-style:normal; font-size:40px; font-weight:700; display:grid; place-items:center; }
 .clockh { animation:spin 4s linear infinite; }
+
+.steam { animation:float 1.2s ease-in-out infinite alternate; }
+.cgrid { display:grid; gap:20px; justify-content:center; }
+.cv { position:relative; } .cv img { width:100%; display:block; border-radius:10px; box-shadow:0 16px 36px #0008; }
+.nb { position:absolute; top:-18px; right:-12px; background:#E8232A; color:#fff; font-style:normal; font-size:34px; font-weight:700; padding:4px 16px; border-radius:30px; box-shadow:0 6px 14px #0006; }
+.crs { position:relative; width:900px; } .crs img { width:100%; display:block; border-radius:24px; box-shadow:0 24px 60px #0009; }
+.crs b { position:absolute; left:20px; bottom:-26px; background:var(--a); color:#111; font-size:48px; padding:8px 30px; border-radius:40px; box-shadow:0 8px 20px #0006; }
+.save { background:#1FAF5A; color:#fff; font-size:64px; font-weight:700; padding:12px 40px; border-radius:50px; animation:pop .5s 1.8s cubic-bezier(.2,1.4,.4,1) both; }
 </style>
 </head>
 <body>
@@ -323,7 +331,7 @@ const B = {
   batch: s => `<div class="content"><div class="date slam">ক্লাস শুরু ২৬ ডিসেম্বর</div><div class="batch"><div class="bcard" ${d(1.4)}><b>ব্যাচ ১</b><span>রাত ৮টা</span></div><div class="bcard" ${d(2.6)}><b>ব্যাচ ২</b><span>রাত ১০টা</span></div></div></div>`,
   price: s => `<div class="content">` + (s.big
     ? `<div class="now" style="font-size:230px;animation-delay:.2s"><div class="rays"></div>${s.big}</div><div class="sub up" ${d(.9)}>${s.sub}</div>`
-    : `<div class="lbl up">আগে</div><div class="old up" ${d(.2)}>${s.old} টাকা</div><div class="lbl up" ${d(.9)}>এখন মাত্র</div><div class="now"><div class="rays"></div>${s.now}<small> টাকা</small></div>`) + `</div>`,
+    : `<div class="lbl up">আগে</div><div class="old up" ${d(.2)}>${s.old} টাকা</div><div class="lbl up" ${d(.9)}>এখন মাত্র</div><div class="now" style="${s.now.length > 3 ? 'font-size:220px' : ''}"><div class="rays"></div>${s.now}<small> টাকা</small></div>${s.save ? `<div class="save">${s.save}</div>` : ''}`) + `</div>`,
   cta: s => `<div class="content"><img class="logo pop float" src="assets/img/logo.webp"><div class="wa">${CHAT}<div><div class="k">WhatsApp করুন</div><div class="num">${WA}</div></div></div><div class="big up" style="font-size:92px" ${d(1)}>লিংক কমেন্টে</div>${ARROW}</div>`,
 };
 Object.assign(B, VEC);
