@@ -251,3 +251,20 @@ VEC.journey = s => { const d = 'M' + ROAD.map(p => p.join(' ')).join(' L'), ts =
 VEC.celebrate = s => `<svg class="vscene" viewBox="0 0 1080 1920">${BG.office()}<g class="jump">${person({ x: 540, y: 1030, s: 1.4, ...BD, mood: 'happy' })}</g></svg>
   <div class="vtitle" style="top:230px"><div class="big" style="font-size:96px;color:#1E1A17;text-shadow:0 4px 0 #fff"><div class="slam">প্রতিটা গড়ে মাত্র</div><div class="slam" ${dl(.4)}><em>১৫০ টাকা</em></div></div></div>
   <div class="confetti">${[...Array(60)].map((_, i) => `<i style="left:${(i * 89) % 1080}px;background:${['#FFC83D', '#E8232A', '#1FAF5A', '#3B82F6', '#A855F7'][i % 5]};animation-delay:${((i % 15) * .08).toFixed(2)}s;--r:${(i * 47) % 720}deg;--x:${((i * 53) % 300) - 150}px"></i>`).join('')}</div>`;
+
+// ---------- mind-map ebook scenes ----------
+// a learner with characters whirling round his head
+VEC.dizzy = s => `<svg class="vscene" viewBox="0 0 1080 1920">${BG.desk()}${person({ x: 540, y: 1030, s: 1.3, ...BD, mood: 'shock', sweat: true, cls: 'pop' })}</svg>
+  <div class="whirl">${[...'学习中文汉字朋友老师你好谢谢再见工作吃饭'].map((c, i, a) => `<b class="zh" style="--a:${(i * 360 / a.length).toFixed(1)}deg;animation-delay:${(.2 + i * .06).toFixed(2)}s">${c}</b>`).join('')}</div>
+  <div class="vtitle"><div class="big" style="color:#fff;text-shadow:0 6px 30px #000">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(.3 + i * .3)}>${l}</div>`).join('')}</div></div>`;
+// one root character; arrows grow out to the words built from it, each on its word
+VEC.mindmap = s => { const cx = 540, cy = 620, pos = [[180, 360], [900, 360], [180, 880], [900, 880], [180, 620], [900, 620]], t0 = wt(s, s.rootAt) || .5;
+  return `${sparks()}<div class="mmwrap"><svg viewBox="0 0 1080 1240" class="mmsvg">${s.items.map(([, , , w], i) => { const [x, y] = pos[i]; return `<path class="mmline" d="M${cx} ${cy} L${x} ${y}" stroke="${s.color}" ${dl(wt(s, w) - .3)}/>`; }).join('')}</svg>
+    <div class="mmroot" style="left:${cx}px;top:${cy}px;background:${s.color};animation-delay:${t0}s"><b class="zh">${s.root[0]}</b><i>${s.root[1]}</i><span>${s.root[2]}</span></div>
+    ${s.items.map(([zh, py, bn, w], i) => { const [x, y] = pos[i]; return `<div class="mmcard" style="left:${x}px;top:${y}px;border-color:${s.color};animation-delay:${wt(s, w)}s"><b class="zh">${zh}</b><i>${py}</i><span>${bn}</span></div>`; }).join('')}
+    ${s.note ? `<div class="mmnote" style="animation-delay:${wt(s, s.noteAt) || s.dur - 2}s">${s.note}</div>` : ''}</div>`; };
+// an N-week plan with ticks running across it
+VEC.weeks = s => { const end = s.dur - 1.2;
+  return `<div class="content"><div class="big" style="font-size:90px">${s.big.split('\n').map((l, i) => `<div class="slam" ${dl(i * .3)}>${l}</div>`).join('')}</div>
+  <div class="weeks" style="grid-template-columns:repeat(5,1fr)">${[...Array(s.n)].map((_, i) => `<div class="wk pop" style="height:150px;animation-delay:${(.3 + i * .05).toFixed(2)}s"><span>সপ্তাহ ${bnD(i + 1)}</span><i ${dl(.8 + i * (end - .8) / s.n)}>✓</i></div>`).join('')}</div>
+  ${s.chip ? `<div class="save" style="animation-delay:${wt(s, s.chipAt) || end}s">${s.chip}</div>` : ''}</div>`; };

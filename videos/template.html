@@ -361,6 +361,18 @@ svg .pop, .headg { transform-box:fill-box; transform-origin:50% 100%; }
 @keyframes walk { from { offset-distance:0%; } to { offset-distance:100%; } }
 .jump { animation:jump .5s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
 @keyframes jump { from { transform:translateY(0); } to { transform:translateY(-120px); } }
+
+.whirl { position:absolute; left:540px; top:1000px; width:0; height:0; z-index:3; animation:spin 2.2s linear infinite; }
+.whirl b { position:absolute; left:-40px; top:-40px; width:80px; height:80px; display:grid; place-items:center; background:#fff; color:#1E1A17; border-radius:16px; font-size:52px; box-shadow:0 8px 20px #0006; transform:rotate(var(--a)) translateY(-250px) rotate(calc(-1 * var(--a))); animation:fade .4s both; }
+.mmwrap { position:absolute; left:0; top:190px; width:1080px; height:1240px; z-index:2; }
+.mmsvg { position:absolute; inset:0; width:1080px; height:1240px; }
+.mmline { fill:none; stroke-width:10; stroke-linecap:round; stroke-dasharray:600; animation:mmdraw .4s ease-out both; }
+@keyframes mmdraw { from { stroke-dashoffset:600; } to { stroke-dashoffset:0; } }
+.mmroot { position:absolute; width:300px; height:300px; margin:-150px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; box-shadow:0 0 0 18px #ffffff22, 0 30px 70px #0008; animation:pop .6s cubic-bezier(.2,1.4,.4,1) both; z-index:2; }
+.mmroot b { font-size:150px; line-height:1; } .mmroot i { font-style:normal; font-size:44px; } .mmroot span { font-size:46px; font-weight:700; }
+.mmcard { position:absolute; width:320px; margin-left:-160px; margin-top:-90px; background:#fff; color:#1E1A17; border:6px solid; border-radius:26px; padding:14px 10px; text-align:center; box-shadow:0 16px 40px #0007; animation:pop .5s cubic-bezier(.2,1.4,.4,1) both; z-index:2; }
+.mmcard b { display:block; font-size:84px; line-height:1.05; } .mmcard i { display:block; font-style:normal; font-size:36px; color:#6E6152; } .mmcard span { display:block; font-size:44px; font-weight:700; color:#C8102E; }
+.mmnote { position:absolute; left:0; right:0; margin:0 auto; width:max-content; top:1060px; white-space:nowrap; background:#1FAF5A; color:#fff; font-size:56px; font-weight:700; padding:12px 40px; border-radius:50px; box-shadow:0 10px 30px #0007; animation:pop .5s cubic-bezier(.2,1.4,.4,1) both; z-index:3; }
 </style>
 </head>
 <body>
@@ -403,6 +415,7 @@ FULL.siteHook = s => VEC.siteHook(s);
 FULL.dialog = s => VEC.dialog(s);
 FULL.journey = s => VEC.journey(s);
 FULL.celebrate = s => VEC.celebrate(s);
+FULL.dizzy = s => VEC.dizzy(s);
 FULL.zoom = s => `<div class="dark">${FULL.photo(s)}</div>`;
 const B = {
   chaos: s => {
@@ -520,6 +533,9 @@ function cues(s, i) {
     case 'tag': add(.3, 'whoosh', .4); add(wt(s, s.at) || 1.2, 'cash', .7); add(wt(s, s.saveAt) || 2.7, 'ding', .45); break;
     case 'journey': s.items.forEach(([, , w]) => add(wt(s, w), 'pop', .45)); break;
     case 'celebrate': add(0, 'ding', .5); break;
+    case 'dizzy': add(.3, 'whoosh', .5); add(.8, 'buzz', .3); break;
+    case 'mindmap': add(wt(s, s.rootAt) || .5, 'ding', .5); s.items.forEach(([, , , w]) => add(wt(s, w), 'pop', .45)); if (s.noteAt) add(wt(s, s.noteAt), 'ding', .4); break;
+    case 'weeks': add(.3, 'pop'); if (s.chipAt) add(wt(s, s.chipAt), 'ding', .4); break;
     case 'cta3d': add(.6, 'pop'); add(wt(s, 'আজই') || 2, 'ding', .45); break;
   }
   return c.filter(x => x[0] >= 0 && x[0] < s.dur);

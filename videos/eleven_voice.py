@@ -3,7 +3,7 @@
 # Text = each scene's `say` from products.js, Chinese swapped for Bangla spelling, scenes joined by [long pause].
 import json, os, subprocess, sys, urllib.request
 
-ZH = {'番茄炒蛋': 'ফানছিয়ে ছাও দান', '有清真菜吗': 'ইয়ো ছিংজেন ছাই মা', '初级': 'ছুজি', '中级': 'জোংজি', '高级': 'গাওজি'}
+ZH = {'水果': 'শুইগুও', '河水': 'হ্যশুই', '海水': 'হাইশুই', '口水': 'খৌশুই', '水': 'শুই', '番茄炒蛋': 'ফানছিয়ে ছাও দান', '有清真菜吗': 'ইয়ো ছিংজেন ছাই মা', '初级': 'ছুজি', '中级': 'জোংজি', '高级': 'গাওজি'}
 here = os.path.dirname(os.path.abspath(__file__))
 voice, ids = sys.argv[1], sys.argv[2:]
 
