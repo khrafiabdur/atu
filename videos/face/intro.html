@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Face Overlay</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:transparent; }
+body { font-family:'Hind Siliguri','Noto Sans SC',sans-serif; position:relative; }
+.zh { font-family:'Noto Sans SC',sans-serif; }
+/* hides the old burned-in Chinese/English subtitles */
+.band { position:absolute; left:0; right:0; top:1120px; height:560px; background:linear-gradient(transparent, #0b0b14ee 18%, #0b0b14f5); }
+.card { position:absolute; left:50px; right:50px; top:1240px; text-align:center; animation:pop .35s cubic-bezier(.2,1.4,.4,1) both; }
+.card .zh { font-size:96px; font-weight:700; color:#FFD23F; line-height:1.15; text-shadow:0 4px 0 #000; }
+.card .py { font-size:52px; color:#9FE3FF; margin-top:10px; font-weight:500; }
+.card .bn { font-size:66px; color:#fff; font-weight:700; margin-top:8px; }
+@keyframes pop { from { transform:scale(.6); opacity:0; } to { transform:none; opacity:1; } }
+.hook { position:absolute; left:40px; right:40px; top:180px; text-align:center; animation:pop .4s cubic-bezier(.2,1.4,.4,1) both; }
+.hook b { display:inline-block; background:#C8102E; color:#fff; font-size:92px; line-height:1.2; padding:14px 36px; border-radius:30px; box-shadow:0 14px 40px #0008; }
+.hook span { display:inline-block; margin-top:20px; background:#FFD23F; color:#111; font-size:56px; font-weight:700; padding:8px 30px; border-radius:40px; }
+.count { position:absolute; right:40px; top:60px; background:#000a; color:#fff; font-size:44px; font-weight:700; padding:8px 26px; border-radius:40px; }
+.count em { font-style:normal; color:#FFD23F; }
+.bar { position:absolute; left:0; top:0; height:12px; background:#FFD23F; }
+.end { position:absolute; inset:0; background:#0b0b14e6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; text-align:center; animation:fade .4s both; }
+.end b { font-size:84px; color:#fff; line-height:1.25; }
+.end b em { font-style:normal; color:#FFD23F; }
+.end img { width:420px; border-radius:12px; box-shadow:0 30px 60px #000a; animation:pop .5s .2s both; }
+.end span { font-size:64px; font-weight:700; background:#1FAF5A; color:#fff; padding:14px 44px; border-radius:60px; }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+</style>
+</head>
+<body>
+<div id="o"></div>
+<script>
+// [start, zh, pinyin, bangla] — read off the original burned-in subtitles
+const S = [
+  [0.0, '你好！', 'nǐ hǎo', 'হ্যালো!'],
+  [1.0, '我是Rafi。', 'wǒ shì Rafi', 'আমি রাফি'],
+  [2.0, '我的中文名字是阿图。', 'wǒ de Zhōngwén míngzi shì Ā Tú', 'আমার চাইনিজ নাম আতু'],
+  [3.5, '我以前在昆明读书的时候', 'wǒ yǐqián zài Kūnmíng dúshū de shíhou', 'আগে যখন কুনমিংয়ে পড়তাম'],
+  [5.75, '我的一个非常喜欢的老师', 'wǒ de yí ge fēicháng xǐhuan de lǎoshī', 'আমার খুব প্রিয় এক শিক্ষক'],
+  [7.75, '给我这个名字了', 'gěi wǒ zhège míngzi le', 'আমাকে এই নামটা দিয়েছিলেন'],
+  [8.5, '阿图，我很喜欢。', 'Ā Tú, wǒ hěn xǐhuan', 'আতু, নামটা আমার খুব পছন্দ'],
+  [10.25, '我现在是中文翻译', 'wǒ xiànzài shì Zhōngwén fānyì', 'আমি এখন চাইনিজ দোভাষী'],
+  [12.25, '在一个很大的公司里', 'zài yí ge hěn dà de gōngsī lǐ', 'একটা বড় কোম্পানিতে'],
+  [15.5, '那个公司叫 Ahmed Amin Group', 'nàge gōngsī jiào …', 'কোম্পানির নাম আহমেদ আমিন গ্রুপ'],
+  [17.75, '我以前在昆明读书', 'wǒ yǐqián zài Kūnmíng dúshū', 'আগে কুনমিংয়ে পড়াশোনা করেছি'],
+  [20.25, '我的专业是酒店管理本科', 'wǒ de zhuānyè shì jiǔdiàn guǎnlǐ běnkē', 'আমার বিষয় ছিল হোটেল ম্যানেজমেন্ট'],
+  [22.75, '我的家里有6个人', 'wǒ de jiā lǐ yǒu liù ge rén', 'আমার পরিবারে ৬ জন'],
+  [26.75, '我的姐姐，妹妹', 'wǒ de jiějie, mèimei', 'আমার বড় বোন, ছোট বোন'],
+  [27.75, '我的弟弟', 'wǒ de dìdi', 'আমার ছোট ভাই'],
+  [29.0, '还有我的爸爸妈妈', 'hái yǒu wǒ de bàba māma', 'আর আমার বাবা-মা'],
+  [30.25, '和我。', 'hé wǒ', 'আর আমি'],
+  [31.75, '我很喜欢的爱好是', 'wǒ hěn xǐhuan de àihào shì', 'আমার প্রিয় শখ'],
+  [34.75, '弹吉他，唱歌', 'tán jítā, chàng gē', 'গিটার বাজানো আর গান গাওয়া'],
+  [37.5, '这个就是我。', 'zhège jiù shì wǒ', 'এই হলো আমি'],
+];
+const SRC = 38.9, END = 3.2, bn = n => String(n).replace(/\d/g, c => '০১২৩৪৫৬৭৮৯'[c]);
+window.LEN = SRC + END;
+let shown = '';
+window.render = t => {
+  let html = '', key;
+  if (t >= SRC) {
+    key = 'end';
+    html = `<div class="end"><b>নিজের পরিচয়ের <em>পুরো ছক</em><br>আছে এই ইবুকে</b><img src="../assets/new/spoken.webp"><span>লিংক কমেন্টে</span></div>`;
+  } else {
+    const i = S.findLastIndex(s => s[0] <= t), [, zh, py, b] = S[i];
+    key = 'c' + i + (t < 2.6 ? 'h' : '');
+    html = `<div class="bar" style="width:${(t / SRC * 100).toFixed(2)}%"></div><div class="count">বাক্য <em>${bn(i + 1)}</em>/${bn(S.length)}</div>`
+      + (t < 2.6 ? `<div class="hook"><b>চাইনিজে নিজের<br>পরিচয় দিন</b><br><span>সেভ করে রাখুন</span></div>` : '')
+      + `<div class="band"></div><div class="card"><div class="zh">${zh}</div><div class="py">${py}</div><div class="bn">${b}</div></div>`;
+  }
+  if (key !== shown) { document.getElementById('o').innerHTML = html; shown = key; }
+  else document.querySelector('.bar') && (document.querySelector('.bar').style.width = (t / SRC * 100).toFixed(2) + '%');
+  // seek the entrance animations to how long this state has been on screen
+  const since = t >= SRC ? t - SRC : t - S[S.findLastIndex(s => s[0] <= t)][0];
+  for (const a of document.getAnimations()) { a.pause(); a.currentTime = since * 1000; }
+};
+window.ready = Promise.all([document.fonts.ready, new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = '../assets/new/spoken.webp'; })]);
+</script>
+</body>
+</html>
